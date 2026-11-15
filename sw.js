@@ -1,14 +1,19 @@
 // Orbital Field Medical Journal - Offline-First Service Worker
 // Versioned cache name
-const CACHE_NAME = 'ofmj-v15';
+const CACHE_NAME = 'ofmj-v16';
 
 const STATIC_ASSETS = [
   './',
   './index.html',
   './tests.html',
+  './slides.html',
   './styles.css',
   './clinical-ranges.js',
   './app.js',
+  './src/data/missionState.js',
+  './src/lib/readiness.js',
+  './src/lib/forecast.js',
+  './consistency.test.js',
   './manifest.json',
   './og-image.png',
   './icons/icon-192.png',

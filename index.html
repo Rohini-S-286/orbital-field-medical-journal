@@ -58,7 +58,7 @@
           <div class="mission-meta">
             <span>Expedition 73</span>
             <span aria-hidden="true">•</span>
-            <span id="header-station-met">Station MET: Day 14</span>
+            <span id="header-station-met">Station MET: Day 19</span>
             <span aria-hidden="true">•</span>
             <span class="num-tabular" id="cabin-time-display">12:29:00 UTC</span>
             <span aria-hidden="true">•</span>
@@ -135,110 +135,95 @@
   </aside>
 
   <!-- Priority 1: Story & First Impression (3-Line Dismissible Mission Briefing) -->
-  <aside class="mission-intro-banner" id="mission-intro-banner" role="region" aria-label="Mission Introduction">
-    <div class="intro-content">
-      <div class="intro-badge">Mission Operations Briefing</div>
-      <p class="intro-text">
-        <strong>Who this is for:</strong> Long-duration spaceflight crews operating with comm latency and microgravity fluid shifts.<br>
-        <strong>What it does:</strong> Autonomously tracks 10 physiological systems, predicts decompensation across 3 adaptation tiers, and escalates tiered clinical decision support.<br>
-        <strong>Recommended first action:</strong> Click <button class="intro-cta-link" id="intro-cta-trigger" type="button">Experience Day 19 SANS Incident</button> or explore the 10-system crew map to test autonomous escalation.
-      </p>
-    </div>
-    <button class="intro-dismiss-btn" id="intro-dismiss-btn" aria-label="Dismiss mission briefing">&times;</button>
-  </aside>
-
-  <!-- ================= NASA CHALLENGE: MISSION ENVIRONMENT & HAZARDS CONTROL BAR ================= -->
-  <section class="mission-control-bar" aria-label="Mission Operations and Hazard Controls">
-    <div class="control-bar-inner">
-      
-      <!-- 1. Environment & Gravity Selector -->
-      <div class="control-group">
-        <span class="control-label">Environment:</span>
-        <div class="segmented-control" id="env-selector" role="radiogroup" aria-label="Mission Environment">
-          <button class="seg-btn active" data-env="iss" role="radio" aria-checked="true">ISS (0g)</button>
-          <button class="seg-btn" data-env="lunar" role="radio" aria-checked="false">Lunar (0.16g)</button>
-          <button class="seg-btn" data-env="mars" role="radio" aria-checked="false">Mars (0.38g)</button>
-          <button class="seg-btn" data-env="rover" role="radio" aria-checked="false">Rover EVA</button>
-        </div>
+  <!-- Unified Hyper-Compact Mission Operations Bar (Task 5: 10-Second Judge Rule) -->
+  <section class="compact-ops-bar" aria-label="Mission Operations and Flight Controls" style="max-width: 1600px; margin: 6px auto 10px auto; padding: 6px 16px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+    <!-- Left: Environment & Comm Latency -->
+    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+      <span style="font-size: 12px; font-weight: 700; color: var(--color-ink-muted); text-transform: uppercase;">Environment:</span>
+      <div class="segmented-control" id="env-selector" role="radiogroup" aria-label="Mission Environment" style="padding: 2px;">
+        <button class="seg-btn active" data-env="iss" role="radio" aria-checked="true" style="padding: 3px 10px; font-size: 12px;">ISS (0g)</button>
+        <button class="seg-btn" data-env="lunar" role="radio" aria-checked="false" style="padding: 3px 10px; font-size: 12px;">Lunar (0.16g)</button>
+        <button class="seg-btn" data-env="mars" role="radio" aria-checked="false" style="padding: 3px 10px; font-size: 12px;">Mars (0.38g)</button>
+        <button class="seg-btn" data-env="rover" role="radio" aria-checked="false" style="padding: 3px 10px; font-size: 12px;">Rover EVA</button>
       </div>
-
-      <!-- 2. Comm Latency & Adherence Streak -->
-      <div class="control-badges">
-        <div class="mission-pill" id="comm-latency-pill" title="Simulated round-trip signal delay to Earth Ground Control">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span id="comm-latency-text">Comm: Real-time (0.5s)</span>
-        </div>
-        <div class="mission-pill streak-pill" title="Adherence Streak: Rewarding consistent daily check-in habits, never physiological numbers.">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-          </svg>
-          <span id="streak-counter-text">14-Day Check-in Streak</span>
-        </div>
-        <!-- Psychomotor Vigilance Task (PVT) quick trigger -->
-        <button class="btn-secondary" id="open-pvt-btn" style="min-height: 32px; padding: 4px 12px; font-size: 13px;" title="Start 60-second Psychomotor Vigilance Task for cognitive alertness">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <polyline points="12 6 12 12 14 14"/>
-          </svg>
-          <span>PVT Vigilance Test</span>
-        </button>
-      </div>
-
-    </div>
-
-    <!-- Spaceflight 5 Hazards Lens Selector -->
-    <div class="hazard-lens-bar" role="toolbar" aria-label="Spaceflight Five Hazards Lens">
-      <span class="hazard-lens-label">Spaceflight Hazards Lens:</span>
-      <div class="hazard-chips" role="radiogroup" aria-label="Hazard Filter">
-        <button class="hazard-chip active" data-hazard="all" role="radio" aria-checked="true">All Systems</button>
-        <button class="hazard-chip" data-hazard="radiation" role="radio" aria-checked="false" title="Space Radiation (RE): Galactic cosmic rays and solar particle events">Radiation (R)</button>
-        <button class="hazard-chip" data-hazard="isolation" role="radio" aria-checked="false" title="Isolation & Confinement (I): Circadian disruptions, mood and cognitive fatigue">Isolation (I)</button>
-        <button class="hazard-chip" data-hazard="distance" role="radio" aria-checked="false" title="Distance from Earth (D): Autonomous medical triage and comm delays">Distance (D)</button>
-        <button class="hazard-chip" data-hazard="gravity" role="radio" aria-checked="false" title="Gravity Fields (G): Cephalad fluid shifts (SANS), bone loss, muscle atrophy">Gravity (G)</button>
-        <button class="hazard-chip" data-hazard="environment" role="radio" aria-checked="false" title="Hostile Closed Environment (E): Cabin pCO2, micro-biome, toxic contaminants">Environment (E)</button>
+      <div class="mission-pill" id="comm-latency-pill" title="Simulated round-trip signal delay to Earth Ground Control" style="font-size: 11.5px; padding: 2px 8px;">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="comm-latency-text">Comm: 0.5s</span>
       </div>
     </div>
 
-    <!-- 30-Day Simulated Mission Playback Scrubber (Judge Presentation Demo Mode) -->
-    <div class="demo-playback-bar" aria-label="30-Day Mission Simulation Playback">
-      <div class="demo-playback-header">
-        <div style="display: flex; align-items: center; gap: 8px;">
-          
-          <span style="font-weight: 600; font-size: 0.82rem; color: var(--color-ink);">30-Day Mission Flight Telemetry Simulation</span>
-        </div>
-        <div style="display: flex; gap: 8px;">
-          <button class="btn-secondary" id="demo-play-btn" style="min-height: 34px; padding: 4px 12px; font-size: 13px;">
-            <span>▶ Auto-Play (30d)</span>
-          </button>
-          <button class="btn-primary cta-incident-highlight" id="demo-jump-incident-btn" title="Simulate Day 19 SANS ocular threshold breach and clinical escalation">
-            <span>⚡ Experience Day 19 SANS Incident</span>
-          </button>
-          <button class="btn-secondary" id="demo-replay-btn" style="min-height: 34px; padding: 4px 12px; font-size: 13px;" title="Replay 3-step guided tour">
-            <span>Replay Demo</span>
-          </button>
-          <button class="btn-secondary" id="demo-reset-btn" style="min-height: 34px; padding: 4px 12px; font-size: 13px;">
-            <span>Reset (Day 14)</span>
-          </button>
-        </div>
-      </div>
-      <div class="demo-scrubber-row">
-        <label for="mission-day-slider" style="font-size: 13px; font-weight: 600; color: var(--color-ink); white-space: nowrap;">
-          Mission Day: <span id="mission-day-num" class="num-tabular">14</span> / 30
-        </label>
-        <input type="range" id="mission-day-slider" min="1" max="30" value="14" step="1" class="demo-slider" aria-label="Simulated Mission Day Slider" />
-        <span class="text-faint" id="demo-day-annotation" style="font-size: 13px; min-width: 220px; text-align: right;">Day 14: Nominal steady-state routine</span>
-      </div>
-      <!-- Story Caption for Presenter & Judges -->
-      <div id="demo-story-caption" class="demo-story-caption text-faint" style="font-size: 13px; padding: 5px 8px; background: var(--color-surface-hover); border-radius: var(--radius-sm); border-left: 3px solid var(--color-emerald); margin-top: 4px;">
-        Day 14: Mid-mission steady state. All systems in range, baseline adaptation stable.
-      </div>
+    <!-- Center: 5-Chip NASA Literature References -->
+    <div class="sources-chips-row" style="display: flex; align-items: center; gap: 5px; flex-wrap: wrap;">
+      <span style="font-size: 11.5px; font-weight: 700; color: var(--color-ink-muted);">NASA References:</span>
+      <button class="source-ref-chip" data-source="NASA-HRP-SANS" title="NASA Human Research Program: Risk of SANS Evidence Report" style="font-size: 11px; padding: 2px 7px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: var(--color-surface-hover); color: var(--color-ink); cursor: pointer;">
+        <sup>[1]</sup> SANS Report
+      </button>
+      <button class="source-ref-chip" data-source="NASA-OSDR" title="NASA Open Science Data Repository (osdr.nasa.gov)" style="font-size: 11px; padding: 2px 7px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: var(--color-surface-hover); color: var(--color-ink); cursor: pointer;">
+        <sup>[2]</sup> OSDR
+      </button>
+      <button class="source-ref-chip" data-source="NASA-HRR" title="NASA Human Research Roadmap (humanresearchroadmap.nasa.gov)" style="font-size: 11px; padding: 2px 7px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: var(--color-surface-hover); color: var(--color-ink); cursor: pointer;">
+        <sup>[3]</sup> HRR
+      </button>
+      <button class="source-ref-chip" data-source="MADER-2011" title="Mader et al. Ophthalmology 2011" style="font-size: 11px; padding: 2px 7px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: var(--color-surface-hover); color: var(--color-ink); cursor: pointer;">
+        <sup>[4]</sup> Mader (2011)
+      </button>
+      <button class="source-ref-chip" data-source="NASA-LSAH" title="NASA Lifetime Surveillance of Astronaut Health" style="font-size: 11px; padding: 2px 7px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: var(--color-surface-hover); color: var(--color-ink); cursor: pointer;">
+        <sup>[5]</sup> LSAH
+      </button>
+      <button id="open-all-sources-btn" style="font-size: 11px; padding: 2px 6px; border: none; background: none; color: var(--color-emerald); font-weight: 600; cursor: pointer; text-decoration: underline;">
+        Sources Panel ↗
+      </button>
+    </div>
+
+    <!-- Right: Guided Demo (90s), Controls Expander & Reset -->
+    <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+      <button class="btn-primary" id="guided-demo-btn" style="min-height: 28px; padding: 2px 12px; font-size: 12px; font-weight: 700; background: var(--color-emerald); color: #fff; border: none; border-radius: var(--radius-sm); cursor: pointer;" title="Auto-play 90-second mission scenario walkthrough">
+        ▶ Guided Demo (90s)
+      </button>
+      <button class="btn-secondary" id="toggle-sim-tray-btn" style="min-height: 28px; padding: 2px 10px; font-size: 12px;" aria-expanded="false" title="Toggle 30-Day simulation timeline & hazards lens">
+        Timeline &amp; Hazards ▾
+      </button>
+      <button class="btn-secondary" id="demo-reset-btn" style="min-height: 28px; padding: 2px 10px; font-size: 12px;" title="Reset simulation to nominal Day 14 baseline">
+        Reset (Day 14)
+      </button>
     </div>
   </section>
 
-  <!-- ================= TOP SUMMARY STRIP: 4 KPI CARDS ================= -->
+  <!-- Collapsible Simulation Scrubber & Spaceflight Hazards Tray -->
+  <div id="sim-hazards-collapsible-tray" style="display: none; max-width: 1600px; margin: 0 auto 10px auto; padding: 10px 16px; background: var(--color-surface); border: 1px dashed var(--color-border); border-radius: var(--radius-sm);">
+    <!-- Spaceflight 5 Hazards Lens Selector -->
+    <div class="hazard-lens-bar" role="toolbar" aria-label="Spaceflight Five Hazards Lens" style="margin-bottom: 8px;">
+      <span class="hazard-lens-label" style="font-size: 12px;">Spaceflight Hazards Lens:</span>
+      <div class="hazard-chips" role="radiogroup" aria-label="Hazard Filter">
+        <button class="hazard-chip active" data-hazard="all" role="radio" aria-checked="true" style="padding: 2px 8px; font-size: 11.5px;">All Systems</button>
+        <button class="hazard-chip" data-hazard="radiation" role="radio" aria-checked="false" style="padding: 2px 8px; font-size: 11.5px;">Radiation (R)</button>
+        <button class="hazard-chip" data-hazard="isolation" role="radio" aria-checked="false" style="padding: 2px 8px; font-size: 11.5px;">Isolation (I)</button>
+        <button class="hazard-chip" data-hazard="distance" role="radio" aria-checked="false" style="padding: 2px 8px; font-size: 11.5px;">Distance (D)</button>
+        <button class="hazard-chip" data-hazard="gravity" role="radio" aria-checked="false" style="padding: 2px 8px; font-size: 11.5px;">Gravity (G)</button>
+        <button class="hazard-chip" data-hazard="environment" role="radio" aria-checked="false" style="padding: 2px 8px; font-size: 11.5px;">Environment (E)</button>
+      </div>
+    </div>
+
+    <!-- 30-Day Simulated Mission Playback Scrubber -->
+    <div class="demo-playback-bar" aria-label="30-Day Mission Simulation Playback" style="padding: 4px 0; border: none; background: none;">
+      <div class="demo-scrubber-row" style="margin: 0;">
+        <label for="mission-day-slider" style="font-size: 12.5px; font-weight: 600; color: var(--color-ink); white-space: nowrap;">
+          Mission Day: <span id="mission-day-num" class="num-tabular">19</span> / 30
+        </label>
+        <input type="range" id="mission-day-slider" min="1" max="30" value="19" step="1" class="demo-slider" aria-label="Simulated Mission Day Slider" />
+        <span class="text-faint" id="demo-day-annotation" style="font-size: 12px; min-width: 220px; text-align: right;">Day 19: SANS Threshold Breach</span>
+      </div>
+      <div id="demo-story-caption" class="demo-story-caption text-faint" style="font-size: 12px; padding: 4px 8px; background: var(--color-surface-hover); border-radius: var(--radius-sm); border-left: 3px solid var(--color-ochre); margin-top: 4px;">
+        Day 19: Simulated scenario: Ocular telemetry records 328 µm. Watch protocol active; readiness adjusted to 82%.
+      </div>
+    </div>
+  </div>
+
   
-  <!-- Priority 2: Day 19 SANS Incident Showpiece Banner (Data -> Classification -> Escalation -> Recommended Action) -->
-  <section class="incident-chain-banner" id="incident-chain-banner" aria-label="Day 19 Physiological Escalation Chain" style="display: none;">
+
+    <!-- Two-Column Equal-Height Balanced Workspace Grid (Zero dead space) -->
+    <!-- Priority 2: Day 19 SANS Incident Showpiece Banner (Data -> Classification -> Escalation -> Recommended Action) -->
+  <section class="incident-chain-banner" id="incident-chain-banner" aria-label="Day 19 Physiological Escalation Chain" style="display: block;">
     <div class="incident-chain-header">
       <div class="incident-title-row">
         <span class="incident-badge-pill">Clinical Escalation Event • Mission Day 19</span>
@@ -258,18 +243,18 @@
     <div class="incident-chain-grid">
       <div class="chain-step-card">
         <div class="chain-step-num">Step 1 • Physiological Data</div>
-        <div class="chain-step-title">328 µm (+26 µm)</div>
-        <div class="chain-step-desc">Optic disc edema drifts past 325 µm microgravity upper limit under cephalad fluid redistribution.</div>
+        <div class="chain-step-title">328 µm (+26 µm vs baseline)</div>
+        <div class="chain-step-desc">Peripapillary retinal thickness 328 µm (+26 µm vs personal baseline). Exceeds 325 µm in-flight limit; consistent with early optic disc edema pattern under cephalad fluid shift.</div>
       </div>
       <div class="chain-step-card" style="border-top: 3px solid var(--color-ochre);">
         <div class="chain-step-num">Step 2 • Autonomous Classification</div>
-        <div class="chain-step-title" style="color: var(--color-ochre-text);">Ocular System: Watch ▲</div>
+        <div class="chain-step-title" style="color: var(--color-ochre-text);">Ocular / SANS: Watch ▲</div>
         <div class="chain-step-desc">Classified as Grade 1 Frisén edema. Three-reference model flags non-linear drift.</div>
       </div>
       <div class="chain-step-card" style="border-top: 3px solid var(--color-ochre);">
         <div class="chain-step-num">Step 3 • Decision Escalation</div>
         <div class="chain-step-title" style="color: var(--color-ochre-text);">Readiness: 82% / Self-Care ▲</div>
-        <div class="chain-step-desc" id="incident-why-dropped">Why it dropped: Ocular (-18%): SANS Grade 1 drift (328 µm) above in-flight nominal limit (325 µm).</div>
+        <div class="chain-step-desc" id="incident-why-dropped">Peripapillary thickness exceeds the 325 µm in-flight limit by 3 µm. Watch protocol active.</div>
       </div>
       <div class="chain-step-card" style="border-top: 3px solid var(--color-emerald);">
         <div class="chain-step-num">Step 4 • Recommended Action</div>
@@ -302,115 +287,6 @@
     </div>
   </section>
 
-  <!-- Priority 6: Visible Non-Color Redundant Status Legend Bar -->
-  <div class="status-legend-bar" role="note" aria-label="Status indicator shape legend">
-    <span style="font-weight: 700; color: var(--color-ink); margin-right: 6px;">Clinical Status Legend:</span>
-    <span class="legend-item"><span class="legend-symbol" style="color: var(--color-emerald);">●</span> <strong>Circle:</strong> In Range (Nominal)</span>
-    <span class="legend-item"><span class="legend-symbol" style="color: var(--color-ochre);">▲</span> <strong>Triangle:</strong> Watch (Attention)</span>
-    <span class="legend-item"><span class="legend-symbol" style="color: var(--color-vermillion);">◆</span> <strong>Diamond:</strong> Flight Surgeon Consult</span>
-    <span class="legend-item"><span class="legend-symbol" style="color: #991B1B;">⬡</span> <strong>Octagon:</strong> Station Medical Emergency</span>
-  </div>
-
-  <!-- Priority 5: Progressive Disclosure Workspace Segmented Navigation Bar -->
-  <nav class="workspace-tabs-bar" role="tablist" aria-label="Clinical Workspace Views">
-    <button class="workspace-tab-btn active" id="tab-btn-overview" role="tab" aria-selected="true" aria-controls="view-overview" data-hash="#overview" tabindex="0">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-      <span>Overview &amp; Systems</span>
-    </button>
-    <button class="workspace-tab-btn" id="tab-btn-sans" role="tab" aria-selected="false" aria-controls="view-sans" data-hash="#sans" tabindex="-1">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-      <span>Ocular &amp; SANS Deep Dive</span>
-    </button>
-    <button class="workspace-tab-btn" id="tab-btn-countermeasures" role="tab" aria-selected="false" aria-controls="view-countermeasures" data-hash="#countermeasures" tabindex="-1">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      <span>Daily Countermeasures</span>
-    </button>
-    <button class="workspace-tab-btn" id="tab-btn-journal" role="tab" aria-selected="false" aria-controls="view-journal" data-hash="#journal" tabindex="-1">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-      <span>Crew Field Journal</span>
-    </button>
-  </nav>
-
-  
-  <!-- TAB VIEW 1: OVERVIEW & SYSTEMS -->
-  <div id="view-overview" class="tab-view active" role="tabpanel" aria-labelledby="tab-btn-overview">
-    <section class="kpi-strip" aria-label="Key Physiological Metrics Summary">
-    <div class="kpi-grid">
-      <!-- KPI 1: Readiness Score -->
-      <div class="kpi-card kpi--readiness">
-        <div class="kpi-header">
-          <span class="kpi-icon-tile">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-            </svg>
-          </span>
-          <span class="kpi-badge kpi-badge--emerald">Composite Score</span>
-        </div>
-        <div class="kpi-body">
-          <div class="kpi-value num-tabular" id="kpi-readiness-val">100%</div>
-          <div class="kpi-label">Physiological Readiness</div>
-          <div class="kpi-sub num-tabular" id="kpi-readiness-sub">95% CI: 98%–100%</div>
-        </div>
-      </div>
-
-      <!-- KPI 2: Systems In Range -->
-      <div class="kpi-card kpi--systems">
-        <div class="kpi-header">
-          <span class="kpi-icon-tile">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            </svg>
-          </span>
-          <span class="kpi-badge kpi-badge--emerald">Clinical Triage</span>
-        </div>
-        <div class="kpi-body">
-          <div class="kpi-value num-tabular" id="kpi-systems-val">10 / 10</div>
-          <div class="kpi-label">Systems In Range</div>
-          <div class="kpi-sub" id="kpi-systems-sub">All systems nominal</div>
-        </div>
-      </div>
-
-      <!-- KPI 3: Check-in Streak -->
-      <div class="kpi-card kpi--streak">
-        <div class="kpi-header">
-          <span class="kpi-icon-tile">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-              <line x1="16" y1="2" x2="16" y2="6"/>
-              <line x1="8" y1="2" x2="8" y2="6"/>
-              <line x1="3" y1="10" x2="21" y2="10"/>
-            </svg>
-          </span>
-          <span class="kpi-badge kpi-badge--blue">Protocol Adherence</span>
-        </div>
-        <div class="kpi-body">
-          <div class="kpi-value num-tabular" id="kpi-streak-val">14 Days</div>
-          <div class="kpi-label">Continuous Logging</div>
-          <div class="kpi-sub" id="kpi-streak-sub">100% schedule compliance</div>
-        </div>
-      </div>
-
-      <!-- KPI 4: Next Due Measurement -->
-      <div class="kpi-card kpi--countdown">
-        <div class="kpi-header">
-          <span class="kpi-icon-tile">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"/>
-              <polyline points="12 6 12 12 16 14"/>
-            </svg>
-          </span>
-          <span class="kpi-badge kpi-badge--rose">Next Window</span>
-        </div>
-        <div class="kpi-body">
-          <div class="kpi-value num-tabular" id="kpi-countdown-val">38:14</div>
-          <div class="kpi-label">Resting Vitals &amp; SpO2</div>
-          <div class="kpi-sub" id="kpi-countdown-sub">Window open • 4-4-4 breathing</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-    <!-- Two-Column Equal-Height Balanced Workspace Grid (Zero dead space) -->
     <div class="dashboard-container overview-grid-two-col" id="overview-workspace-grid">
       <!-- LEFT COLUMN -->
       <div class="overview-column">
@@ -422,11 +298,11 @@
               <h2 id="body-map-heading">Crew Physiological Map</h2>
             </div>
             <!-- Status indicator for current selected system (driven identically by status engine) -->
-            <div class="status-badge status--in-range" id="current-overall-flag">
+            <div class="status-badge status--attention" id="current-overall-flag">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"/>
+                <polygon points="12 2 22 20 2 20 12 2"/>
               </svg>
-              <span>Ocular: Within expected range</span>
+              <span>Ocular: Watch (▲)</span>
             </div>
           </div>
 
@@ -436,9 +312,7 @@
 
           <!-- SVG Body Map: 1.5px stroked front-view contour, 10 non-overlapping systems with ONE soft radial glow each, focus rings and shape glyphs -->
           <div class="body-map-wrapper">
-            <div id="body-map-active-label" class="body-map-hover-tag" aria-live="polite">
-              Ocular &amp; SANS Monitoring • In range (●)
-            </div>
+            <div id="body-map-active-label" class="body-map-hover-tag" aria-live="polite">Ocular / SANS Monitoring • Watch (▲)</div>
             <svg class="body-map-svg" viewBox="50 14 220 508" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive anatomical front-view outline of astronaut physiology">
               <defs>
                 <!-- Single Soft Radial Glow Filter per system -->
@@ -738,13 +612,7 @@
         <!-- Surgeon Quick Call Protocol trigger -->
         <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; gap: 8px;">
           <div>
-            <div style="font-size: 13.5px; font-weight: 600; color: var(--color-ink);">Demo: preview all four status levels</div>
-            <div class="text-faint" style="font-size: 13px;">Cycles 4 non-color redundant levels</div>
-          </div>
-          <button class="btn-secondary" id="trigger-emergency-drill-btn" style="min-height: 48px; padding: 8px 16px; font-size: 13.5px;" title="Test and verify all 4 status states">
-            Status Drill
-          </button>
-        </div>
+            
       </section>
       </div>
 
@@ -768,18 +636,18 @@
           </div>
 
           <!-- Circular Readiness Gauge Ring with mathematical circumference 477.52 -->
-          <div class="ring-visual-wrapper" role="meter" aria-valuenow="87" aria-valuemin="0" aria-valuemax="100" aria-label="Physiological readiness score: 87%">
+          <div class="ring-visual-wrapper" role="meter" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" aria-label="Physiological readiness score: 82%">
             <svg class="ring-svg" viewBox="0 0 190 190" aria-hidden="true">
               <!-- Background track circle: r = 76, low opacity, fill="none" -->
               <circle class="ring-track" cx="95" cy="95" r="76" fill="none" />
               <!-- Animated progress circle: fill="none", stroke-dasharray 477.52 -->
-              <circle id="ring-progress-indicator" class="ring-progress ring-progress--emerald" cx="95" cy="95" r="76" fill="none" stroke-dasharray="477.52" stroke-dashoffset="62.08" />
+              <circle id="ring-progress-indicator" class="ring-progress ring-progress--emerald" cx="95" cy="95" r="76" fill="none" stroke-dasharray="477.52" stroke-dashoffset="85.95" />
             </svg>
 
             <div class="ring-inner-data">
-              <span class="readiness-score-text num-tabular" id="readiness-score-text">87%</span>
+              <span class="readiness-score-text num-tabular" id="readiness-score-text">82%</span>
               <span class="readiness-unit-label">Readiness</span>
-              <span class="readiness-ci-text num-tabular" id="readiness-ci-text" style="font-size: 13.5px;">95% CI: 84%–90%</span>
+              <span class="readiness-ci-text num-tabular" id="readiness-ci-text" style="font-size: 13.5px;">95% CI: 77%–87%</span>
             </div>
           </div>
 
@@ -813,9 +681,9 @@
 
           <div class="telemetry-compact-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0 10px 0;">
             <div class="telemetry-box" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 12px;">
-              <div class="card-meta" id="overview-selected-m1-label" style="font-size: 13px;">Optic Disc Thickness</div>
-              <div class="num-tabular" id="overview-selected-m1-val" style="font-size: 1.45rem; font-weight: 700; color: var(--color-ink); margin: 4px 0;">302 µm</div>
-              <div class="text-faint" id="overview-selected-m1-sub" style="font-size: 13px; color: var(--color-ink-muted);">+4 µm baseline shift</div>
+              <div class="card-meta" id="overview-selected-m1-label" style="font-size: 13px;">Peripapillary Retinal Thickness</div>
+              <div class="num-tabular" id="overview-selected-m1-val" style="font-size: 1.45rem; font-weight: 700; color: var(--color-ink); margin: 4px 0;">328 µm</div>
+              <div class="text-faint" id="overview-selected-m1-sub" style="font-size: 13px; color: var(--color-ochre-text);">+26 µm baseline shift</div>
             </div>
             <div class="telemetry-box" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 12px;">
               <div class="card-meta" id="overview-selected-m2-label" style="font-size: 13px;">Visual Acuity (LogMAR)</div>
@@ -856,6 +724,16 @@
               </div>
               <div id="overview-chart-live-tooltip" class="chart-tooltip-panel" style="display: none;"></div>
             </div>
+
+            <div class="decompensation-forecast-preview" style="margin-top: 10px; padding: 10px 12px; background: var(--color-surface); border: 1px solid var(--color-border); border-left: 3.5px solid var(--color-ochre); border-radius: var(--radius-sm); font-size: 13px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <strong style="color: var(--color-ink); font-size: 13px;">Decompensation Forecast</strong>
+                <span class="status-badge status--attention" style="font-size: 11px; padding: 2px 6px;">Confidence: High</span>
+              </div>
+              <div style="color: var(--color-ochre-text); font-weight: 600; font-size: 12.5px;">
+                Drift: +4.5 µm/day • Projected to reach 335 µm in ~2 days (D21)
+              </div>
+            </div>
           </div>
 
           <div style="display: flex; gap: 10px; margin-top: 10px;">
@@ -885,6 +763,72 @@
         <!-- Dynamically populated from TIERED_GUIDANCE matching current status -->
       </div>
     </section>
+
+    <!-- Mission Telemetry Summary Strip (4 KPI Cards) -->
+    <section class="kpi-summary-strip" aria-label="Mission Operational Metrics Summary" style="margin-top: 20px;">
+      <div class="kpi-grid">
+        <!-- KPI 1: Readiness Score -->
+        <div class="kpi-card kpi--readiness">
+          <div class="kpi-header">
+            <span class="kpi-icon-tile">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </span>
+            <span class="kpi-badge kpi-badge--emerald">Composite Score</span>
+          </div>
+          <div class="kpi-body">
+            <div class="kpi-value num-tabular" id="kpi-readiness-val">82%</div>
+            <div class="kpi-label">Physiological Readiness</div>
+            <div class="kpi-sub num-tabular" id="kpi-readiness-sub">95% CI: 77%–87%</div>
+          </div>
+        </div>
+
+        <!-- KPI 2: Systems In Range -->
+        <div class="kpi-card kpi--systems">
+          <div class="kpi-header">
+            <span class="kpi-icon-tile">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <span class="kpi-badge kpi-badge--neutral">Clinical Triage</span>
+          </div>
+          <div class="kpi-body">
+            <div class="kpi-value num-tabular" id="kpi-systems-val">7 / 10</div>
+            <div class="kpi-label">Systems In Range</div>
+            <div class="kpi-sub" id="kpi-systems-sub">3 flagged for review</div>
+          </div>
+        </div>
+
+        <!-- KPI 3: Check-in Streak / Adherence -->
+        <div class="kpi-card kpi--streak">
+          <div class="kpi-header">
+            <span class="kpi-icon-tile">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </span>
+            <span class="kpi-badge kpi-badge--neutral">Protocol Adherence</span>
+          </div>
+          <div class="kpi-body">
+            <div class="kpi-value num-tabular" id="kpi-streak-val">19 Days, 100%</div>
+            <div class="kpi-label">Continuous Check-In Habit</div>
+            <div class="kpi-sub" id="kpi-streak-sub">100% protocol adherence</div>
+          </div>
+        </div>
+
+        <!-- KPI 4: Next Due Measurement Countdown -->
+        <div class="kpi-card kpi--countdown">
+          <div class="kpi-header">
+            <span class="kpi-icon-tile">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <span class="kpi-badge kpi-badge--ochre">Next Window</span>
+          </div>
+          <div class="kpi-body">
+            <div class="kpi-value num-tabular" id="kpi-countdown-val">38:14</div>
+            <div class="kpi-label">Next Scheduled Check</div>
+            <div class="kpi-sub" id="kpi-countdown-sub">Window open • 4-4-4 breathing</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </div>
 
 
@@ -911,8 +855,8 @@
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
           <div style="background: var(--color-surface); padding: 14px 16px; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
             <div class="text-faint" id="inspect-metric1-label" style="font-size: 13px;">Peripapillary Retinal Thickness</div>
-            <div class="num-tabular" id="inspect-metric-1" style="font-size: 1.45rem; font-weight: 700; color: var(--color-ink); margin: 4px 0;">302 µm</div>
-            <div class="text-faint" id="inspect-metric1-sub" style="font-size: 13px; color: var(--color-ink-muted);">+4 µm baseline shift</div>
+            <div class="num-tabular" id="inspect-metric-1" style="font-size: 1.45rem; font-weight: 700; color: var(--color-ink); margin: 4px 0;">328 µm</div>
+            <div class="text-faint" id="inspect-metric1-sub" style="font-size: 13px; color: var(--color-ochre-text);">+26 µm baseline shift</div>
           </div>
           <div style="background: var(--color-surface); padding: 14px 16px; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
             <div class="text-faint" id="inspect-metric2-label" style="font-size: 13px;">Visual Acuity (LogMAR)</div>
@@ -967,6 +911,30 @@
 
         <div class="text-faint" style="font-size: 13px; line-height: 1.5; margin-top: 14px;">
           <strong>Clinical Principle:</strong> Longitudinal drift tracks cephalad fluid redistribution under microgravity. Values crossing the 325 µm upper limit mandate Flight Surgeon telemedicine review.
+        </div>
+
+        <!-- Task 3: Decompensation Forecast Card -->
+        <div class="decompensation-forecast-card" id="card-decompensation-forecast" style="margin-top: 18px; padding: 16px; background: var(--color-surface); border: 1px solid var(--color-border); border-left: 4px solid var(--color-ochre); border-radius: var(--radius-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+            <div style="font-family: var(--font-serif); font-size: 1.05rem; font-weight: 700; color: var(--color-ink);">Decompensation Forecast</div>
+            <span class="status-badge status--attention" id="forecast-confidence-badge" style="font-size: 11.5px; padding: 2px 8px;">Confidence: High (R² = 0.99, n=5)</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 10px;">
+            <div style="background: var(--color-bg); padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+              <div class="text-faint" style="font-size: 12px;">Drift Slope (D15–D19)</div>
+              <div class="num-tabular" id="forecast-slope-display" style="font-size: 1.15rem; font-weight: 700; color: var(--color-ochre-text); margin-top: 2px;">+4.5 µm/day</div>
+            </div>
+            <div style="background: var(--color-bg); padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+              <div class="text-faint" style="font-size: 12px;">Time to Flight Surgeon Tier</div>
+              <div class="num-tabular" id="forecast-crossing-display" style="font-size: 1.05rem; font-weight: 700; color: var(--color-ochre-text); margin-top: 2px;">Projected to reach 335 µm in ~2 days (D21)</div>
+            </div>
+          </div>
+          <div id="forecast-explanation-text" class="text-muted" style="font-size: 13px; line-height: 1.45; margin-bottom: 6px;">
+            At current cephalad fluid shift rate (+4.5 µm/day), optic disc swelling will reach the 335 µm Flight Surgeon review threshold by D21 without countermeasure intervention.
+          </div>
+          <div class="text-faint" style="font-size: 12px; font-style: italic;">
+            <strong>Assumptions:</strong> Assumes linear extrapolation; actual biological response may plateau.
+          </div>
         </div>
       </section>
     </div>
@@ -1654,6 +1622,36 @@
     </div>
   </div>
 
+    <!-- Task 7: Ethical Clinical AI & Spaceflight Limitations Section -->
+  <section class="journal-card limitations-ethics-card" aria-labelledby="ethics-heading" style="max-width: 1600px; margin: 32px auto 0 auto; padding: 24px 28px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md);">
+    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--color-ochre);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <h3 id="ethics-heading" style="margin: 0; font-size: 1.15rem; color: var(--color-ink);">Clinical Decision Support Limitations &amp; Ethical Framework</h3>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; font-size: 13px; line-height: 1.5; color: var(--color-ink-muted);">
+      <div>
+        <strong style="color: var(--color-ink);">1. Simulated Research Prototype</strong><br>
+        Developed for operational astronaut decision-support demonstration. Not a certified medical diagnostic device and has not received FDA clearance or NASA flight certification.
+      </div>
+      <div>
+        <strong style="color: var(--color-ink);">2. Zero Pharmacologic Dosing</strong><br>
+        This system strictly recommends operational, non-numeric countermeasures (e.g. head-elevation tilt, LBNP sessions, workstation lighting). No drug names, dosing calculations, or prescription protocols are generated.
+      </div>
+      <div>
+        <strong style="color: var(--color-ink);">3. Linear Trend Caveats</strong><br>
+        The predictive decompensation forecast employs least-squares linear regression (n=5 epochs). Spaceflight physiological autoregulation may exhibit non-linear plateaus not captured by linear models.
+      </div>
+      <div>
+        <strong style="color: var(--color-ink);">4. Independence &amp; Governance</strong><br>
+        Created for the NASA Space Apps Challenge 2026. Not officially affiliated with or endorsed by NASA. All clinical telemetry is simulated for mission demonstration.
+      </div>
+      <div>
+        <strong style="color: var(--color-ink);">5. Recommended Future Work</strong><br>
+        Validation with open NASA OSDR multi-mission astronaut registries, Bayesian non-linear autoregressive modeling, individualized crew baseline training, and Flight Surgeon oversight integration.
+      </div>
+    </div>
+  </section>
+
   <!-- Editorial Clinical Journal Footer -->
   <footer class="journal-footer" style="max-width: 1600px; margin: 40px auto 20px auto; padding: 20px 24px; border-top: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; color: var(--color-ink-muted);">
     <div>
@@ -1664,12 +1662,144 @@
     </div>
   </footer>
 
+  
+  <!-- Task 3: Readiness Calculation Modal (How this is calculated) -->
+  <div id="readiness-popover" class="clinical-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="readiness-modal-title" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9999; backdrop-filter: blur(3px); align-items: center; justify-content: center; padding: 16px;">
+    <div class="clinical-modal-box" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); max-width: 680px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: 0 12px 36px rgba(0,0,0,0.25);">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+        <div>
+          <span class="card-meta">Mathematical Clinical Model</span>
+          <h3 id="readiness-modal-title" style="margin: 2px 0 0 0; font-size: 1.35rem; color: var(--color-ink);">Multi-System Physiological Readiness Index</h3>
+        </div>
+        <button id="close-readiness-popover" aria-label="Close calculation modal" style="background: none; border: none; font-size: 22px; cursor: pointer; color: var(--color-ink);">&times;</button>
+      </div>
+
+      <p style="font-size: 13.5px; line-height: 1.5; color: var(--color-ink-muted); margin-bottom: 14px;">
+        Readiness is a multi-system weighted composite index integrating 10 physiological subsystems. Individual systems on Watch (e.g. SANS optic disc thickening) reduce composite readiness without grounding the crew if compensatory systems remain stable.
+      </p>
+
+      <div style="background: var(--color-surface-hover); padding: 12px 16px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); margin-bottom: 16px;">
+        <div style="font-weight: 700; font-size: 13px; color: var(--color-ink); margin-bottom: 4px;">Composite Readiness Formula:</div>
+        <div style="font-family: monospace; font-size: 13.5px; color: var(--color-emerald); font-weight: 600;">
+          Readiness = ∑ (Weight_i × StatusScore_i) &nbsp; [∑ Weight_i = 1.00]
+        </div>
+        <div style="font-size: 12px; color: var(--color-ink-muted); margin-top: 4px;">
+          Nominal = 100 | Watch = 64 | Flight Surgeon = 40 | Emergency = 15<br>
+          Measurement Uncertainty: SE = 2.45% → Margin of Error = ±1.96 · SE = ±5% → <strong>95% CI: 77%–87% on Day 19</strong>
+        </div>
+      </div>
+
+      <table style="width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 16px;">
+        <thead>
+          <tr style="border-bottom: 2px solid var(--color-border); text-align: left; color: var(--color-ink-muted);">
+            <th style="padding: 6px 8px;">Subsystem</th>
+            <th style="padding: 6px 8px;">Weight</th>
+            <th style="padding: 6px 8px;">Day 19 Status</th>
+            <th style="padding: 6px 8px;">Score</th>
+            <th style="padding: 6px 8px;">Contribution</th>
+          </tr>
+        </thead>
+        <tbody id="readiness-weights-tbody">
+          <tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 6px 8px; font-weight: 600;">Ocular / SANS</td><td>20%</td><td><span class="status-badge status--attention" style="padding:1px 6px; font-size:11px;">Watch</span></td><td>64</td><td class="num-tabular">12.8%</td></tr>
+          <tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 6px 8px; font-weight: 600;">Cardiovascular</td><td>15%</td><td><span class="status-badge status--attention" style="padding:1px 6px; font-size:11px;">Watch</span></td><td>64</td><td class="num-tabular">9.6%</td></tr>
+          <tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 6px 8px; font-weight: 600;">Neurovestibular</td><td>15%</td><td><span class="status-badge status--attention" style="padding:1px 6px; font-size:11px;">Watch</span></td><td>64</td><td class="num-tabular">9.6%</td></tr>
+          <tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 6px 8px; font-weight: 600;">Spine &amp; Axial</td><td>10%</td><td><span class="status-badge status--in-range" style="padding:1px 6px; font-size:11px;">Nominal</span></td><td>100</td><td class="num-tabular">10.0%</td></tr>
+          <tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 6px 8px; font-weight: 600;">Pulmonary</td><td>10%</td><td><span class="status-badge status--in-range" style="padding:1px 6px; font-size:11px;">Nominal</span></td><td>100</td><td class="num-tabular">10.0%</td></tr>
+          <tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 6px 8px; font-weight: 600;">Brain &amp; Behavior</td><td>10%</td><td><span class="status-badge status--in-range" style="padding:1px 6px; font-size:11px;">Nominal</span></td><td>100</td><td class="num-tabular">10.0%</td></tr>
+          <tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 6px 8px; font-weight: 600;">Sleep &amp; Circadian</td><td>5%</td><td><span class="status-badge status--in-range" style="padding:1px 6px; font-size:11px;">Nominal</span></td><td>100</td><td class="num-tabular">5.0%</td></tr>
+          <tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 6px 8px; font-weight: 600;">Immune &amp; Radiation</td><td>5%</td><td><span class="status-badge status--in-range" style="padding:1px 6px; font-size:11px;">Nominal</span></td><td>100</td><td class="num-tabular">5.0%</td></tr>
+          <tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 6px 8px; font-weight: 600;">Metabolic Core</td><td>5%</td><td><span class="status-badge status--in-range" style="padding:1px 6px; font-size:11px;">Nominal</span></td><td>100</td><td class="num-tabular">5.0%</td></tr>
+          <tr style="border-bottom: 1px solid var(--color-border);"><td style="padding: 6px 8px; font-weight: 600;">Lower Limbs</td><td>5%</td><td><span class="status-badge status--in-range" style="padding:1px 6px; font-size:11px;">Nominal</span></td><td>100</td><td class="num-tabular">5.0%</td></tr>
+          <tr style="font-weight: 700; background: var(--color-surface-hover);"><td style="padding: 8px;">Total / Day 19 Output</td><td>100%</td><td>3 Watch / 7 Nominal</td><td>-</td><td class="num-tabular" style="color: var(--color-emerald); font-size: 14px;">82.0%</td></tr>
+        </tbody>
+      </table>
+
+      <div style="text-align: right;">
+        <button class="btn-primary" id="btn-close-readiness-modal" style="padding: 6px 16px; font-size: 13px;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task 4: NASA Data & Scientific References Modal -->
+  <div id="sources-panel-modal" class="clinical-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="sources-modal-title" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9999; backdrop-filter: blur(3px); align-items: center; justify-content: center; padding: 16px;">
+    <div class="clinical-modal-box" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); max-width: 720px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: 0 12px 36px rgba(0,0,0,0.25);">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
+        <div>
+          <span class="card-meta">Evidence &amp; Clinical Grounding</span>
+          <h3 id="sources-modal-title" style="margin: 2px 0 0 0; font-size: 1.35rem; color: var(--color-ink);">NASA Data &amp; Scientific References</h3>
+        </div>
+        <button id="close-sources-modal-btn" aria-label="Close sources panel" style="background: none; border: none; font-size: 22px; cursor: pointer; color: var(--color-ink);">&times;</button>
+      </div>
+
+      <div style="background: var(--color-surface-hover); border-left: 4px solid var(--color-emerald); padding: 10px 14px; border-radius: var(--radius-sm); margin-bottom: 16px; font-size: 12.5px; line-height: 1.45; color: var(--color-ink);">
+        <strong>Scientific Foundation Statement:</strong> Threshold values in this prototype are simulated and illustrative, grounded in the literature below, not clinical limits.
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+        <div style="padding: 12px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-sm);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <strong style="color: var(--color-ink); font-size: 13.5px;">[1] NASA Human Research Program SANS Evidence Report</strong>
+            <a href="https://hrp.nasa.gov" target="_blank" rel="noopener noreferrer" style="color: var(--color-emerald); font-size: 12px; font-weight: 600;">hrp.nasa.gov ↗</a>
+          </div>
+          <div style="font-size: 12px; color: var(--color-ink-muted); margin-bottom: 4px;">NASA Lyndon B. Johnson Space Center / Technical Reports Server</div>
+          <div style="font-size: 12.5px; color: var(--color-ink-muted);">Grounds peripapillary retinal thickening thresholds (280–325 µm), cephalad fluid redistribution mechanisms, and tiered self-care countermeasures (+15° head elevation, LBNP).</div>
+        </div>
+
+        <div style="padding: 12px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-sm);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <strong style="color: var(--color-ink); font-size: 13.5px;">[2] NASA Open Science Data Repository (OSDR)</strong>
+            <a href="https://osdr.nasa.gov" target="_blank" rel="noopener noreferrer" style="color: var(--color-emerald); font-size: 12px; font-weight: 600;">osdr.nasa.gov ↗</a>
+          </div>
+          <div style="font-size: 12px; color: var(--color-ink-muted); margin-bottom: 4px;">NASA Biological &amp; Physical Sciences Division</div>
+          <div style="font-size: 12.5px; color: var(--color-ink-muted);">Multi-system astronaut physiological telemetry and biological datasets informing the 10-system topographical body map and multi-system integration index.</div>
+        </div>
+
+        <div style="padding: 12px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-sm);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <strong style="color: var(--color-ink); font-size: 13.5px;">[3] NASA Human Research Roadmap (HRR)</strong>
+            <a href="https://humanresearchroadmap.nasa.gov" target="_blank" rel="noopener noreferrer" style="color: var(--color-emerald); font-size: 12px; font-weight: 600;">humanresearchroadmap.nasa.gov ↗</a>
+          </div>
+          <div style="font-size: 12px; color: var(--color-ink-muted); margin-bottom: 4px;">Exploration Medical Capabilities (ExMC) Architecture</div>
+          <div style="font-size: 12.5px; color: var(--color-ink-muted);">Autonomous clinical triage rules, 4-tier decision escalation framework, and speed-of-light communication latency protocols for deep space transit.</div>
+        </div>
+
+        <div style="padding: 12px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-sm);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <strong style="color: var(--color-ink); font-size: 13.5px;">[4] Mader et al. (2011) Ophthalmology Landmark Study</strong>
+            <a href="https://hrp.nasa.gov" target="_blank" rel="noopener noreferrer" style="color: var(--color-emerald); font-size: 12px; font-weight: 600;">Ophthalmology 118(10) ↗</a>
+          </div>
+          <div style="font-size: 12px; color: var(--color-ink-muted); margin-bottom: 4px;">Optic disc edema, globe flattening, choroidal folds, and hyperopic shifts in 7 ISS astronauts</div>
+          <div style="font-size: 12.5px; color: var(--color-ink-muted);">Distinguishes quantitative OCT measured thickness from clinical diagnostic optic disc edema; informs LogMAR visual acuity and Frisén grading scales.</div>
+        </div>
+
+        <div style="padding: 12px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-sm);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <strong style="color: var(--color-ink); font-size: 13.5px;">[5] NASA Lifetime Surveillance of Astronaut Health (LSAH)</strong>
+            <a href="https://hrp.nasa.gov" target="_blank" rel="noopener noreferrer" style="color: var(--color-emerald); font-size: 12px; font-weight: 600;">hrp.nasa.gov ↗</a>
+          </div>
+          <div style="font-size: 12px; color: var(--color-ink-muted); margin-bottom: 4px;">NASA Johnson Space Center Life Sciences Data Archive</div>
+          <div style="font-size: 12.5px; color: var(--color-ink-muted);">Three-reference adaptation model: terrestrial 1g baselines vs. expected in-flight 0g adaptation envelopes vs. personal astronaut baselines.</div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <a href="./docs/SOURCES.md" target="_blank" style="color: var(--color-emerald); font-size: 12.5px; font-weight: 600; text-decoration: underline;">View Full docs/SOURCES.md Documentation ↗</a>
+        <button class="btn-primary" id="btn-close-sources-modal" style="padding: 6px 16px; font-size: 13px;">Close</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Container (Accessible live region) -->
   <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Clinical Knowledge Base Data Script -->
-  <script src="./clinical-ranges.js?v=15"></script>
+  <!-- Single Source of Truth & Analytical Engines -->
+  <script src="./src/data/missionState.js?v=16"></script>
+  <script src="./src/lib/readiness.js?v=16"></script>
+  <script src="./src/lib/forecast.js?v=16"></script>
+  <!-- Clinical Knowledge Base Data Script -->
+  <script src="./clinical-ranges.js?v=16"></script>
   <!-- Application Core Script -->
-  <script src="./app.js?v=15"></script>
+  <script src="./app.js?v=16"></script>
 </body>
 </html>

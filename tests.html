@@ -194,6 +194,10 @@
   </main>
 
   <!-- Load dependencies in standalone mode -->
+  <script src="./src/data/missionState.js?v=16"></script>
+  <script src="./src/lib/readiness.js?v=16"></script>
+  <script src="./src/lib/forecast.js?v=16"></script>
+  <script src="./consistency.test.js?v=16"></script>
   <script src="./clinical-ranges.js"></script>
   <script>
     // Embedded Standalone Test Runner & Verification Harness
@@ -776,12 +780,13 @@
       // ================= GROUP 13: ADVANCED CLINICAL DECISION SUPPORT & 10-PRIORITY ARCHITECTURE =================
       const g13 = group('13. Advanced Clinical Decision Support & 10-Priority Architecture');
 
-      // 1. Priority 2: Day 19 SANS incident drift (337 µm, 12 µm past 325 µm threshold)
-      const sansThreshold = 325;
-      const day19Val = 337;
-      const exceedance = day19Val - sansThreshold;
-      g13.assert('Day 19 SANS optic disc thickening drifts to 337 µm, exceeding 325 µm limit by 12 µm',
-        exceedance === 12, `Verified: 337 µm exceeds 325 µm threshold by exactly ${exceedance} µm`);
+      // 1. Priority 2: Day 19 SANS incident drift (328 µm, derived +3 µm over 325 µm limit, +26 µm vs baseline)
+      const sansThreshold = (window.MissionState && window.MissionState.DAY_19_SCENARIO.inflightUpperLimitUm) || 325;
+      const day19Val = (window.MissionState && window.MissionState.DAY_19_SCENARIO.currentThicknessUm) || 328;
+      const exceedance = (window.MissionState && window.MissionState.DAY_19_SCENARIO.deltaOverLimit) || (day19Val - sansThreshold);
+      const baselineExceedance = (window.MissionState && window.MissionState.DAY_19_SCENARIO.deltaFromBaseline) || 26;
+      g13.assert('Day 19 SANS peripapillary retinal thickness reaches 328 µm, exceeding 325 µm limit by exactly 3 µm',
+        exceedance === 3, `Verified: ${day19Val} µm exceeds ${sansThreshold} µm threshold by exactly ${exceedance} µm (baseline shift: +${baselineExceedance} µm)`);
 
       // 2. Priority 2: 4-stage escalation progression
       const incidentStages = ['Data Shift', 'Classification', 'Escalation', 'Recommended Action'];
@@ -905,6 +910,53 @@
       g13.assert('Tier stepper enforces 6-8px spacing between tier numbers and shape glyphs',
         tierGlyphSpacing >= 6 && tierGlyphSpacing <= 8,
         `Verified: ${tierGlyphSpacing}px spacing prevents numerical glyph collision across all 4 decision tiers`);
+
+            // ================= GROUP 14: SINGLE SOURCE OF TRUTH & CONSISTENCY =================
+      const g14 = group('14. Single Source of Truth & Predictive Forecasting (NASA Challenge)');
+
+      const MS = window.MissionState;
+      g14.assert('MissionState single source of truth module is loaded', !!MS);
+      if (MS) {
+        const d19 = MS.DAY_19_SCENARIO;
+        g14.assert('Personal baseline peripapillary retinal thickness is 302 µm', d19.baselineThicknessUm === 302);
+        g14.assert('In-flight nominal upper limit is 325 µm', d19.inflightUpperLimitUm === 325);
+        g14.assert('Day 19 peripapillary retinal thickness is 328 µm', d19.currentThicknessUm === 328);
+        g14.assert('Derived deltaFromBaseline is strictly computed as +26 µm', d19.deltaFromBaseline === 26, `Got: ${d19.deltaFromBaseline}`);
+        g14.assert('Derived deltaOverLimit is strictly computed as +3 µm', d19.deltaOverLimit === 3, `Got: ${d19.deltaOverLimit}`);
+        g14.assert('Derived deltaFromBaselineFormatted is "+26 µm"', d19.deltaFromBaselineFormatted === '+26 µm');
+        g14.assert('Derived deltaOverLimitFormatted is "+3 µm"', d19.deltaOverLimitFormatted === '+3 µm');
+        g14.assert('Regression slope over last 5 days (D15–D19) is strictly +4.5 µm/day', d19.regression.formattedSlope === '+4.5 µm/day', `Got: ${d19.regression.formattedSlope}`);
+        g14.assert('Day 19 systems in-range count is 7', d19.systemsInRangeCount === 7);
+        g14.assert('Day 19 flagged for review count is 3', d19.flaggedForReviewCount === 3);
+        g14.assert('Day 19 systems ratio text is "7 / 10"', d19.systemsRatioText === '7 / 10');
+        g14.assert('Day 19 protocol adherence is 19 days, 100%', d19.protocolAdherenceText === '19 days, 100%');
+        g14.assert('Day 19 Readiness is strictly 82%', d19.readinessPct === 82);
+        g14.assert('Day 19 Readiness CI is strictly [77, 87]', d19.readinessCI[0] === 77 && d19.readinessCI[1] === 87);
+        g14.assert('Day 19 Readiness CI label is strictly "95% CI: 77%–87%"', d19.readinessCILabel === '95% CI: 77%–87%');
+      }
+
+      const RE = window.ReadinessEngine;
+      g14.assert('ReadinessEngine module is loaded', !!RE);
+      if (RE && MS) {
+        const d19Res = RE.calculateReadiness(MS.DAY_19_SCENARIO.systems);
+        g14.assert('ReadinessEngine calculates Day 19 composite score strictly to 82', d19Res.score === 82, `Got: ${d19Res.score}`);
+        g14.assert('ReadinessEngine calculates Day 19 CI strictly to [77, 87]', d19Res.ciMin === 77 && d19Res.ciMax === 87);
+        g14.assert('ReadinessEngine outputs CI label "95% CI: 77%–87%"', d19Res.ciLabel === '95% CI: 77%–87%');
+      }
+
+      const FE = window.ForecastEngine;
+      g14.assert('ForecastEngine predictive decompensation module is loaded', !!FE);
+      if (FE && MS) {
+        const fcast = FE.generateForecast(MS.DAY_19_SCENARIO.dailySeries);
+        g14.assert('ForecastEngine computes slope of +4.5 µm/day', fcast.slopeUmPerDay === 4.5, `Got: ${fcast.slopeUmPerDay}`);
+        g14.assert('ForecastEngine projects breach of 335 µm threshold in ~2 days (D21)', fcast.daysToThreshold === 2 && fcast.projectedDay === 21, `Got: days=${fcast.daysToThreshold}, day=D${fcast.projectedDay}`);
+        g14.assert('Forecast confidence is classified as "High" (R² > 0.85, SE < 1.5)', fcast.confidence === 'High', `Got: ${fcast.confidence}`);
+      }
+
+      if (MS && MS.countdownStore) {
+        g14.assert('Synchronized countdown timer store exists', typeof MS.countdownStore.subscribe === 'function');
+        g14.assert('Initial countdown formatted string is "38:14"', MS.countdownStore.getTimeString() === '38:14');
+      }
 
       // ================= RENDER REPORT =================
       const duration = Math.round(performance.now() - startTime);

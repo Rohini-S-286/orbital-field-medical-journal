@@ -3213,3 +3213,97 @@ input:focus-visible,
     align-items: start;
   }
 }
+
+/* ================= FIRST-SCREEN 1440x900 OPTIMIZED LAYOUT (TASK 5) ================= */
+@media (min-width: 1024px) {
+  .site-header {
+    padding: 8px 24px;
+  }
+  .disclaimer-banner {
+    padding: 4px 16px;
+    font-size: 11.5px;
+    margin-bottom: 6px;
+  }
+  .mission-intro-banner {
+    padding: 8px 16px;
+    margin-bottom: 8px;
+  }
+  .mission-control-bar {
+    padding: 6px 16px;
+    margin-bottom: 6px;
+  }
+  .control-bar-inner {
+    gap: 12px;
+  }
+  .nasa-sources-strip {
+    padding: 5px 14px !important;
+    margin-bottom: 8px !important;
+  }
+  .hazard-lens-bar {
+    padding: 4px 14px;
+    margin-bottom: 8px;
+  }
+  .demo-playback-bar {
+    padding: 6px 14px;
+    margin-bottom: 10px;
+  }
+  .demo-scrubber-row {
+    margin-top: 4px;
+  }
+  .incident-chain-banner {
+    padding: 12px 18px;
+    margin: 8px 0 14px 0;
+  }
+  .incident-chain-header {
+    margin-bottom: 8px;
+  }
+  .incident-chain-grid {
+    margin: 6px 0;
+    gap: 10px;
+  }
+  .chain-step-card {
+    padding: 8px 12px;
+  }
+  .chain-step-num {
+    font-size: 11px;
+  }
+  .chain-step-title {
+    font-size: 0.95rem;
+    margin: 2px 0 3px 0;
+  }
+  .chain-step-desc {
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+  .timeline-strip {
+    margin-top: 6px;
+    padding-top: 6px;
+    font-size: 11.5px;
+  }
+  .workspace-tabs {
+    margin-bottom: 10px;
+  }
+  .tab-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+  .body-map-card {
+    padding: 16px 20px;
+  }
+  .body-map-wrapper {
+    height: 380px;
+    min-height: 360px;
+  }
+  .body-map-svg {
+    height: 100%;
+    max-height: 380px;
+  }
+  .ring-visual-wrapper {
+    width: 170px;
+    height: 170px;
+  }
+  .ring-visual-wrapper .ring-svg {
+    width: 170px;
+    height: 170px;
+  }
+}

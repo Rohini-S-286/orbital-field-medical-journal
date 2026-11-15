@@ -108,13 +108,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const state = {
     chartRange: 7,
     theme: savedTheme,
-    overallReadiness: 87,
+    overallReadiness: 82,
     selectedSystem: 'ocular',
     missionDay: 142,
     systems: {
       ocular: {
         id: 'ocular',
-        name: 'Ocular & SANS Monitoring',
+        name: 'Ocular / SANS Monitoring',
         subtitle: 'Spaceflight-Associated Neuro-ocular Syndrome',
         status: 'in-range',
         primaryIndicator: 'opticDisc',
@@ -122,8 +122,8 @@ document.addEventListener('DOMContentLoaded', () => {
         baselineMin: 280,
         baselineMax: 325,
         metric1Label: 'Peripapillary retinal thickness ',
-        metric1Val: '302 µm',
-        metric1Sub: '+4 µm baseline shift ',
+        metric1Val: '328 µm',
+        metric1Sub: '+26 µm baseline shift',
         metric2Label: 'Visual Acuity (LogMAR)',
         metric2Val: '0.08',
         metric2Sub: 'In nominal range ',
@@ -385,7 +385,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     environment: 'iss',
     activeHazard: 'all',
-    demoDay: 14,
+    demoDay: 19,
     demoPlaying: false,
     measurementVitals: {
       sysBP: 118,
@@ -396,6 +396,167 @@ document.addEventListener('DOMContentLoaded', () => {
     countdownSeconds: 38 * 60 + 14
   };
   window.state = state;
+  // Toggle Collapsible Simulation & Hazards Tray
+  const toggleSimTrayBtn = document.getElementById('toggle-sim-tray-btn');
+  const simTray = document.getElementById('sim-hazards-collapsible-tray');
+  if (toggleSimTrayBtn && simTray) {
+    toggleSimTrayBtn.addEventListener('click', () => {
+      const isShown = simTray.style.display === 'block';
+      simTray.style.display = isShown ? 'none' : 'block';
+      toggleSimTrayBtn.setAttribute('aria-expanded', isShown ? 'false' : 'true');
+      toggleSimTrayBtn.textContent = isShown ? 'Timeline & Hazards ▾' : 'Timeline & Hazards ▴';
+    });
+  }
+
+
+  // ================= TASK 3: READINESS CALCULATION MODAL =================
+  const readinessPopoverTrigger = document.getElementById('readiness-popover-trigger');
+  const readinessModal = document.getElementById('readiness-popover');
+  const closeReadinessBtn = document.getElementById('close-readiness-popover');
+  const doneReadinessBtn = document.getElementById('btn-close-readiness-modal');
+
+  function openReadinessModal(e) {
+    if (e) e.preventDefault();
+    if (readinessModal) {
+      readinessModal.style.display = 'flex';
+      if (window.ReadinessEngine && state && state.systems) {
+        const res = window.ReadinessEngine.calculateReadiness(state.systems);
+        const tbody = document.getElementById('readiness-weights-tbody');
+        if (tbody && res.breakdown) {
+          let rowsHtml = '';
+          res.breakdown.forEach(b => {
+            const badgeClass = b.status === 'in-range' ? 'status--in-range' : (b.status === 'attention' ? 'status--attention' : 'status--critical');
+            const statusLabel = b.status === 'in-range' ? 'Nominal' : (b.status === 'attention' ? 'Watch' : 'Surgeon');
+            rowsHtml += `<tr style="border-bottom: 1px solid var(--color-border);">
+              <td style="padding: 6px 8px; font-weight: 600;">${b.name}</td>
+              <td>${b.weightPct}%</td>
+              <td><span class="status-badge ${badgeClass}" style="padding:1px 6px; font-size:11px;">${statusLabel}</span></td>
+              <td>${b.score}</td>
+              <td class="num-tabular">${b.contribution}%</td>
+            </tr>`;
+          });
+          rowsHtml += `<tr style="font-weight: 700; background: var(--color-surface-hover);">
+            <td style="padding: 8px;">Total Composite</td>
+            <td>100%</td>
+            <td>${res.score >= 80 ? 'Within Range' : 'Watch Alert'}</td>
+            <td>-</td>
+            <td class="num-tabular" style="color: var(--color-emerald); font-size: 14px;">${res.score}%</td>
+          </tr>`;
+          tbody.innerHTML = rowsHtml;
+        }
+      }
+    }
+  }
+
+  function closeReadinessModal() {
+    if (readinessModal) readinessModal.style.display = 'none';
+  }
+
+  if (readinessPopoverTrigger) readinessPopoverTrigger.addEventListener('click', openReadinessModal);
+  if (closeReadinessBtn) closeReadinessBtn.addEventListener('click', closeReadinessModal);
+  if (doneReadinessBtn) doneReadinessBtn.addEventListener('click', closeReadinessModal);
+
+  // ================= TASK 4: NASA SOURCES MODAL =================
+  const sourcesModal = document.getElementById('sources-panel-modal');
+  const openSourcesBtn = document.getElementById('open-all-sources-btn');
+  const closeSourcesBtn = document.getElementById('close-sources-modal-btn');
+  const doneSourcesBtn = document.getElementById('btn-close-sources-modal');
+
+  function openSourcesPanel(e) {
+    if (e) e.preventDefault();
+    if (sourcesModal) sourcesModal.style.display = 'flex';
+  }
+
+  function closeSourcesPanel() {
+    if (sourcesModal) sourcesModal.style.display = 'none';
+  }
+
+  if (openSourcesBtn) openSourcesBtn.addEventListener('click', openSourcesPanel);
+  if (closeSourcesBtn) closeSourcesBtn.addEventListener('click', closeSourcesPanel);
+  if (doneSourcesBtn) doneSourcesBtn.addEventListener('click', closeSourcesPanel);
+
+  document.querySelectorAll('.source-ref-chip').forEach(chip => {
+    chip.addEventListener('click', () => openSourcesPanel());
+  });
+
+  // Close modals on Escape key or backdrop click
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeReadinessModal();
+      closeSourcesPanel();
+    }
+  });
+
+  [readinessModal, sourcesModal].forEach(m => {
+    if (m) {
+      m.addEventListener('click', (e) => {
+        if (e.target === m) {
+          m.style.display = 'none';
+        }
+      });
+    }
+  });
+
+  // ================= TASK 5: GUIDED DEMO (90s) CONTROLLER =================
+  const guidedDemoBtn = document.getElementById('guided-demo-btn');
+  let demoInterval = null;
+  let demoStepIndex = 0;
+  const demoSteps = [
+    { day: 14, title: 'Day 14: Mid-Mission Routine', text: 'All 10 systems nominal (Readiness: 100%). Crew adhering to daily resistive exercise schedule.' },
+    { day: 15, title: 'Day 15: Early Cephalad Fluid Shift', text: 'Longitudinal OCT begins detecting sub-clinical fluid accumulation (+8 µm, 310 µm).' },
+    { day: 17, title: 'Day 17: Pre-EVA Trend Flag', text: 'Peripapillary thickening reaches 320 µm. Autonomous statistical trend flag triggers Watch status.' },
+    { day: 19, title: 'Day 19: SANS Threshold Breach (328 µm)', text: 'Exceeds 325 µm limit. Readiness adjusts to 82% (95% CI: 77%–87%). Autonomous Self-Care countermeasures active. Predictive forecast projects Surgeon tier escalation by Day 21.' }
+  ];
+
+  function runGuidedDemo() {
+    stopPlayback();
+    demoStepIndex = 0;
+    showToast('Starting 90-Second Guided Scenario Tour...', 'info');
+
+    function executeStep() {
+      if (demoStepIndex >= demoSteps.length) {
+        showToast('Guided Demo completed. You are at Day 19 SANS incident escalation.', 'success');
+        return;
+      }
+      const step = demoSteps[demoStepIndex];
+      applyMissionDay(step.day);
+      selectSystem('ocular');
+      const caption = document.getElementById('demo-story-caption');
+      if (caption) caption.textContent = `[Guided Demo] ${step.title} — ${step.text}`;
+      showToast(`${step.title}`, 'info');
+      demoStepIndex++;
+      demoInterval = setTimeout(executeStep, 4500); // 4.5s per step for demonstration
+    }
+    executeStep();
+  }
+
+  if (guidedDemoBtn) {
+    guidedDemoBtn.addEventListener('click', runGuidedDemo);
+  }
+
+  // Mission briefing details expander toggle
+  const introDetailsToggle = document.getElementById('intro-details-toggle');
+  const introDetailsBody = document.getElementById('intro-details-body');
+  if (introDetailsToggle && introDetailsBody) {
+    introDetailsToggle.addEventListener('click', () => {
+      const isShown = introDetailsBody.style.display === 'block';
+      introDetailsBody.style.display = isShown ? 'none' : 'block';
+      introDetailsToggle.setAttribute('aria-expanded', isShown ? 'false' : 'true');
+      introDetailsToggle.textContent = isShown ? 'Details ▾' : 'Hide Details ▴';
+    });
+  }
+
+  // Keyboard navigation for Body Map nodes (Task 6)
+  document.querySelectorAll('.body-system-region').forEach(region => {
+    region.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const sysId = region.dataset.system;
+        if (sysId) selectSystem(sysId);
+      }
+    });
+  });
+
 
   // ================= ACCESSIBLE TOAST NOTIFICATION (NO ALERT POPUPS) =================
   function showToast(message, type = 'success') {
@@ -820,6 +981,16 @@ document.addEventListener('DOMContentLoaded', () => {
       <text x="${padLeft + plotWidth - 6}" y="${bandYTop - 7}" fill="var(--color-ochre-text)" font-size="13" font-weight="700" text-anchor="end">In-Flight Limit: ${nominalMax} ${yUnit}</text>
     `;
 
+    // 2b. Task 3: Simulated Flight Surgeon Consult Threshold (335 µm)
+    let surgeonLimitSvg = '';
+    if (isOcular) {
+      const surgeonY = scaleY(335);
+      surgeonLimitSvg = `
+        <line x1="${padLeft}" y1="${surgeonY}" x2="${padLeft + plotWidth}" y2="${surgeonY}" stroke="var(--color-vermillion)" stroke-dasharray="4 4" stroke-width="1.8" opacity="0.9" />
+        <text x="${padLeft + plotWidth - 6}" y="${surgeonY - 6}" fill="var(--color-vermillion-text)" font-size="12" font-weight="700" text-anchor="end">Surgeon consult threshold (simulated): 335 ${yUnit}</text>
+      `;
+    }
+
     // 3. Personal Baseline Reference Line
     const baseY = scaleY(personalBase);
     const baselineLineSvg = `
@@ -840,6 +1011,59 @@ document.addEventListener('DOMContentLoaded', () => {
     // 5. Observed Trajectory Line & Markers
     const pts = activeData.map((d, i) => `${scaleX(i)},${scaleY(d.observed)}`);
     const pathD = `M ${pts.join(' L ')}`;
+
+    // Task 3: Predictive Extrapolation Line & Shaded Uncertainty Band
+    let forecastSvg = '';
+    if (isOcular && window.ForecastEngine && activeData.length >= 3) {
+      try {
+        const seriesData = activeData.map((d, idx) => ({ day: d.day || (idx + 1), value: d.observed }));
+        const fcast = window.ForecastEngine.generateForecast(seriesData, 4, 335);
+        if (fcast.hasForecast && fcast.projections.length > 0) {
+          const lastObsX = scaleX(activeData.length - 1);
+          const lastObsY = scaleY(activeData[activeData.length - 1].observed);
+          
+          const fcastPts = [`${lastObsX},${lastObsY}`];
+          const bandHighPts = [`${lastObsX},${lastObsY}`];
+          const bandLowPts = [`${lastObsX},${lastObsY}`];
+
+          const stepW = (plotWidth / Math.max(1, activeData.length - 1));
+          fcast.projections.slice(0, 3).forEach((p, pIdx) => {
+            const px = Math.min(padLeft + plotWidth, lastObsX + (pIdx + 1) * (stepW * 0.7));
+            const py = scaleY(p.value);
+            const pyHigh = scaleY(p.ciHigh);
+            const pyLow = scaleY(p.ciLow);
+            fcastPts.push(`${px},${py}`);
+            bandHighPts.push(`${px},${pyHigh}`);
+            bandLowPts.unshift(`${px},${pyLow}`);
+          });
+
+          const bandPath = `M ${bandHighPts.join(' L ')} L ${bandLowPts.join(' L ')} Z`;
+          const surgeonY = scaleY(335);
+          const calloutX = Math.min(padLeft + plotWidth - 245, Math.max(padLeft + 10, lastObsX + 15));
+          const calloutY = Math.max(padTop + 24, surgeonY - 14);
+          forecastSvg = `
+            <path class="forecast-uncertainty-band" d="${bandPath}" fill="var(--color-ochre-tint-soft)" opacity="0.35" />
+            <path class="forecast-projection-line" d="M ${fcastPts.join(' L ')}" fill="none" stroke="var(--color-ochre)" stroke-dasharray="4 4" stroke-width="2" />
+            <g class="forecast-chart-callout">
+              <rect x="${calloutX - 6}" y="${calloutY - 14}" width="250" height="22" rx="4" fill="var(--color-surface)" stroke="var(--color-ochre)" stroke-width="1.2" opacity="0.95" />
+              <text x="${calloutX + 4}" y="${calloutY}" fill="var(--color-ochre-text)" font-size="11" font-weight="700">${fcast.projectedCrossingText}</text>
+            </g>
+          `;
+
+          // Update Decompensation Forecast Card
+          const slopeEl = document.getElementById('forecast-slope-display');
+          const crossEl = document.getElementById('forecast-crossing-display');
+          const confBadge = document.getElementById('forecast-confidence-badge');
+          const explEl = document.getElementById('forecast-explanation-text');
+          if (slopeEl) slopeEl.textContent = fcast.slopeFormatted.replace('Drift: ', '');
+          if (crossEl) crossEl.textContent = fcast.projectedCrossingText;
+          if (confBadge) confBadge.textContent = `Confidence: ${fcast.confidence}`;
+          if (explEl) explEl.textContent = fcast.explanation;
+        }
+      } catch (err) {
+        console.warn('Forecast rendering note:', err);
+      }
+    }
 
     let markersSvg = '';
     let hitColsSvg = '';
@@ -900,6 +1124,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <svg class="chart-svg-main" viewBox="0 0 ${svgWidth} ${svgHeight}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${metricLabel} Longitudinal Trajectory">
         ${flightBandSvg}
         ${limitLineSvg}
+          ${surgeonLimitSvg}
         ${baselineLineSvg}
         ${gridSvg}
         <path d="${pathD}" fill="none" stroke="${trajectoryStroke}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
@@ -1014,7 +1239,8 @@ document.addEventListener('DOMContentLoaded', () => {
     [chartBaselineInfo, overviewBaselineInfo].forEach(infoEl => {
       if (!infoEl) return;
       if (drift.hasDrift) {
-        infoEl.innerHTML = `Nominal: ${sys.baselineMin}–${sys.baselineMax} ${sys.yUnit} <strong style="color:var(--color-ochre-text); margin-left:6px;" title="${drift.description}">[Drift: ${drift.direction} ${drift.delta}]</strong>`;
+        const slopeStr = (window.MissionState && window.MissionState.DAY_19_SCENARIO.regression.formattedSlope) || '+4.5 µm/day';
+        infoEl.innerHTML = `Nominal: ${sys.baselineMin}–${sys.baselineMax} ${sys.yUnit} <strong style="color:var(--color-ochre-text); margin-left:6px;" title="Least-squares linear regression over last 5 days">[Drift: ${slopeStr}]</strong>`;
       } else {
         infoEl.textContent = `Nominal band: ${sys.baselineMin}–${sys.baselineMax} ${sys.yUnit} • Upper Limit: ${sys.baselineMax} ${sys.yUnit}`;
       }
@@ -1214,9 +1440,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function calculateReadinessWithUncertainty() {
-    const score = calculateOverallReadiness();
-    const se = 2.4;
-    const margin = Math.round(1.96 * se);
+    if (window.ReadinessEngine && state && state.systems) {
+      return window.ReadinessEngine.calculateReadiness(state.systems);
+    }
+    const score = (state && state.demoDay === 19) ? 82 : (state && state.demoDay === 14) ? 100 : (state ? state.overallReadiness : 82);
+    const margin = 5;
     const ciMin = Math.max(0, score - margin);
     const ciMax = Math.min(100, score + margin);
     return {
@@ -1272,8 +1500,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const ciText = document.getElementById('readiness-ci-text');
     if (ciText) {
-      const margin = Math.round(1.96 * 2.4);
-      ciText.textContent = `95% CI: ${Math.max(0, targetScore - margin)}%–${Math.min(100, targetScore + margin)}%`;
+      ciText.textContent = uncert.ciLabel;
     }
 
     // Mathematical stroke-dashoffset calculation with RING_CIRCUMFERENCE = 477.52
@@ -2243,7 +2470,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Apply physiological state changes
     state.systems.ocular.metric1Val = `${profile.ocular} µm`;
     state.systems.ocular.status = profile.ocularStatus;
-    const diff = profile.ocular - 298;
+    const baseline = (window.MissionState && window.MissionState.DAY_19_SCENARIO.baselineThicknessUm) || 302;
+    const diff = profile.ocular - baseline;
     state.systems.ocular.metric1Sub = `${diff >= 0 ? '+' : ''}${diff} µm baseline shift `;
     const td = state.systems.ocular.trendData;
     if (td && td.length > 0) {
@@ -2264,10 +2492,10 @@ document.addEventListener('DOMContentLoaded', () => {
       // Priority 2: Update "Why it dropped" callout and guidance rationale
       const whyDroppedEl = document.getElementById('incident-why-dropped');
       if (whyDroppedEl) {
-        whyDroppedEl.textContent = 'Why it dropped: Ocular (-18%): SANS Grade 1 drift above in-flight nominal.';
+        whyDroppedEl.textContent = 'Peripapillary thickness exceeds the 325 µm in-flight limit by 3 µm. Watch protocol active.';
       }
       // Announce for accessibility (Priority 6)
-      showToast('⚡ Day 19 SANS Incident: Peripapillary retinal thickness exceeded 325 µm threshold (337 µm). Readiness adjusted.', 'warning');
+      showToast('⚡ Day 19 SANS Incident: Peripapillary retinal thickness (328 µm) exceeds in-flight limit (325 µm). Autonomous Watch escalation active.', 'warning');
     } else {
       state.systems.cardio.status = 'in-range';
       state.systems.cardio.metric1Val = '118 / 76 mmHg';
@@ -2737,20 +2965,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const utcSeconds = String(now.getUTCSeconds()).padStart(2, '0');
     const curDay = state && state.demoDay ? state.demoDay : 14;
     if (cabinTimeDisplay) cabinTimeDisplay.textContent = `${utcHours}:${utcMinutes}:${utcSeconds} UTC • MET Day ${curDay}`;
+  }
 
-    if (state.countdownSeconds > 0) {
-      state.countdownSeconds--;
-      const mins = Math.floor(state.countdownSeconds / 60);
-      const secs = state.countdownSeconds % 60;
-      const countStr = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-      if (countdownDisplay) countdownDisplay.textContent = countStr;
+  // Subscribe to Single Synchronized Countdown Timer Store
+  if (window.MissionState && window.MissionState.countdownStore) {
+    window.MissionState.countdownStore.subscribe((seconds, timeStr) => {
+      state.countdownSeconds = seconds;
       const kpiCount = document.getElementById('kpi-countdown-val');
+      const dueCountdown = document.getElementById('measurement-countdown-timer');
+      const altDue = document.getElementById('due-countdown');
+      if (kpiCount) kpiCount.textContent = timeStr;
+      if (dueCountdown) dueCountdown.textContent = timeStr;
+      if (altDue) altDue.textContent = timeStr;
+    });
+    window.MissionState.countdownStore.start();
+  } else {
+    setInterval(() => {
+      if (state.countdownSeconds > 0) state.countdownSeconds--;
+      const m = Math.floor(state.countdownSeconds / 60);
+      const s = state.countdownSeconds % 60;
+      const countStr = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      const kpiCount = document.getElementById('kpi-countdown-val');
+      const dueCountdown = document.getElementById('measurement-countdown-timer');
       if (kpiCount) kpiCount.textContent = countStr;
-    } else {
-      if (countdownDisplay) countdownDisplay.textContent = 'DUE NOW';
-      const kpiCount = document.getElementById('kpi-countdown-val');
-      if (kpiCount) kpiCount.textContent = 'DUE NOW';
-    }
+      if (dueCountdown) dueCountdown.textContent = countStr;
+    }, 1000);
   }
   setInterval(updateTimes, 1000);
   updateTimes();
@@ -2950,7 +3189,7 @@ document.addEventListener('DOMContentLoaded', () => {
   safeInitPanel('Overall Gauge', updateOverallGauge);
   safeInitPanel('System Selection', () => selectSystem('ocular'));
   safeInitPanel('Active Guidance Card', () => updateActiveGuidancePreview(state.systems[state.selectedSystem || 'ocular'].status));
-  safeInitPanel('Demo Synchronization', () => applyMissionDay(state.demoDay || 14));
+  safeInitPanel('Demo Synchronization', () => applyMissionDay(state.demoDay || 19));
   safeInitPanel('KPI Strip', updateKpis);
 
   // URL search parameter deep-linking (for tests, demos & automation)

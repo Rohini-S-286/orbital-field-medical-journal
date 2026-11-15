@@ -1,186 +1,298 @@
 # Orbital Field Medical Journal
 
-> **A warm, calm, editorial-clinical self-assessment and physiological telemetry journal designed for long-duration astronaut spaceflight missions.**
+> **Autonomous Spaceflight Physiological Decision Support & Clinical Telemetry Prototype**  
+> Developed for the **NASA Space Apps Challenge 2026** • Expedition 72 / Deep Space Long-Duration Missions
 
 [![NASA Space Apps 2026](https://img.shields.io/badge/NASA%20Space%20Apps-2026%20Submission-0B7A56.svg)](https://www.spaceappschallenge.org/)
-[![Automated Test Suite](https://img.shields.io/badge/Automated%20Tests-90%2F90%20Passing-046A38.svg)](./tests.html)
-[![PWA Ready](https://img.shields.io/badge/PWA-Offline--First-0B7A56.svg)](#offline-pwa--service-worker)
-[![WCAG AA](https://img.shields.io/badge/WCAG%202.1-AA%20Compliant-0B7A56.svg)](#accessibility--space-ergonomics)
+[![Automated Verification Suite](https://img.shields.io/badge/Automated%20Tests-123%2F123%20Passing%20(100%25)-046A38.svg)](./tests.html)
+[![Single Source of Truth](https://img.shields.io/badge/Architecture-Single%20Source%20of%20Truth-0B7A56.svg)](#-single-source-of-truth-architecture)
+[![Clinical Safety Mandate](https://img.shields.io/badge/Clinical%20Safety-Zero%20Drug%20Dosing-0B7A56.svg)](#-strict-non-pharmacologic-guidance-mandate)
+[![PWA Ready](https://img.shields.io/badge/PWA-Offline--First%20(v16)-0B7A56.svg)](#-offline-pwa--service-worker)
+[![WCAG AA](https://img.shields.io/badge/WCAG%202.1-AA%20Compliant%20(14.2%3A1)-0B7A56.svg)](#-spaceflight-ergonomics--accessibility)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-*Note: Research prototype developed for the NASA Space Apps Challenge 2026. Not affiliated with or endorsed by NASA.*
+*Clinical Decision Support Note: Prototype for spaceflight human-system research and operational training. Not a certified medical diagnostic device. Not affiliated with or endorsed by NASA. All physiological metrics and scenarios are simulated and illustrative.*
 
 ---
 
-## 🛰️ NASA Space Apps Challenge 2026
+## 🔗 Quick Links & Live Demonstrations
 
-**Challenge Statement:** *"A visual tool that helps astronauts assess their own health during space missions and provides guidance on treatments and health improvements."*
-
-During long-duration human space exploration (Artemis lunar surface missions, Lunar Gateway stays, and Mars transit), speed-of-light communication latency with Earth ranges from 1.3 seconds to upwards of 24 minutes round-trip. When acute physiological shifts occur—such as cephalad fluid shifts, neuro-ocular changes, or circadian fatigue—astronauts cannot depend on real-time ground telemetry reviews from Houston or Bengaluru.
-
-**The Orbital Field Medical Journal** is a zero-dependency, offline-first Progressive Web App (PWA) tailored specifically for autonomous astronaut health assessment, multi-system telemetry logging, and clinical decision support under microgravity constraints.
-
-- **Live Public URL (GitHub Pages):** [https://rohini-s-286.github.io/orbital-field-medical-journal/](https://rohini-s-286.github.io/orbital-field-medical-journal/)
-- **Automated Verification Test Suite:** [https://rohini-s-286.github.io/orbital-field-medical-journal/tests.html](https://rohini-s-286.github.io/orbital-field-medical-journal/tests.html)
-- **Repository:** [https://github.com/Rohini-S-286/orbital-field-medical-journal](https://github.com/Rohini-S-286/orbital-field-medical-journal)
-- **Presentation Script & Usability Protocol:** [DEMO_SCRIPT.md](DEMO_SCRIPT.md) • [USABILITY_TEST.md](USABILITY_TEST.md)
-- **Clinical Evidence & Sourcing Audit:** [EVIDENCE.md](EVIDENCE.md)
+- **Live Web Application (GitHub Pages):** [https://rohini-s-286.github.io/orbital-field-medical-journal/](https://rohini-s-286.github.io/orbital-field-medical-journal/)
+- **Official 7-Slide Interactive Presentation:** [https://rohini-s-286.github.io/orbital-field-medical-journal/slides.html](https://rohini-s-286.github.io/orbital-field-medical-journal/slides.html)
+- **Interactive Verification Suite (123 Tests):** [https://rohini-s-286.github.io/orbital-field-medical-journal/tests.html](https://rohini-s-286.github.io/orbital-field-medical-journal/tests.html)
+- **Source Code Repository:** [https://github.com/Rohini-S-286/orbital-field-medical-journal](https://github.com/Rohini-S-286/orbital-field-medical-journal)
+- **7-Slide Pitch Deck Document:** [docs/SLIDES.md](docs/SLIDES.md)
+- **90-Second Timed Narration Script:** [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)
+- **Authentic NASA Evidence & Literature Audit:** [docs/SOURCES.md](docs/SOURCES.md)
 
 ---
 
-## 🏆 Scoring Criteria Alignment
+## 📸 Interface Showcase
 
-| Space Apps Dimension | How the Project Delivers |
-|---|---|
-| **Impact** | Solves the primary biomedical threat to deep space crews: autonomous health assessment during high-latency Mars transit and Lunar missions where Earth telemedicine is delayed by up to 24 minutes. |
-| **Creativity** | Replaces cold, high-glare sci-fi HUDs with a warm, editorial-clinical "field journal" visual identity inspired by classic medical journals, reducing visual fatigue on 6+ month deployments. |
-| **Validity** | Implements the **Three-Reference Adaptation Model** comparing 1g Earth norms, expected in-flight 0g adaptation envelopes, and individual baselines using NASA-STD-3001 and NASA HRP evidence books. |
-| **Relevance** | Directly answers the challenge with 10 anatomical systems, the Spaceflight 5 Hazards lens, standard Psychomotor Vigilance Task (PVT), and non-pharmacologic tiered guidance with **zero drug dosing**. |
-| **Presentation** | Includes an interactive 30-Day Mission Simulation (featuring a simulated MET Day 19 SANS deviation scenario), a standalone 68-assertion in-browser test suite (`tests.html`), and Night Cabin dark mode. |
+| 1. Overview Tab (Day 19 SANS Incident & 4-Step Chain) |
+|:---:|
+| ![Overview Tab 1440x900](screenshots/overview_1440x900.png) |
 
----
-
-## ✨ Key Capabilities & Innovations
-
-### 1. Three-Reference Status Engine & Visual Ruler
-Terrestrial 1g reference ranges are clinically invalid in weightlessness. Our interactive visual ruler displays:
-1. **Earth 1g Sea-Level Range:** Baseline terrestrial reference.
-2. **In-Flight 0g Adaptation Envelope:** Expected healthy physiological shifts in microgravity (e.g. cephalad venous engorgement, spinal expansion).
-3. **Astronaut Personal Baseline:** Rolling personal telemetry mean with standard deviation confidence interval.
-4. **Plain-Language Synthesis:** Generates human-readable clinical explanations without alarmism (e.g., *"Shifted relative to Earth 1g normal, but within expected in-flight adaptation range. Status: Within expected range."*).
-
-### 2. Multi-Signal Red-Green Colorblind Proof Status Scale
-Color is **never** the sole clinical indicator:
-- **In range:** Emerald `#0B7A56` + Check-Circle icon + `"In range"` + solid border.
-- **Attention (Watch):** Ochre `#C98A1B` + Alert-Triangle icon + `"Watch"` + dashed border.
-- **Contact flight surgeon:** Vermillion `#E34234` + Phone icon + `"Contact flight surgeon"` + 2px border.
-- **Emergency:** Vermillion Fill + Siren/Hazard icon + `"Emergency"` + diagonal pattern.
-
-### 3. Mission Operations & Latency Engine
-- **Environment Selector:** Toggle between **ISS (LEO)**, **Lunar Gateway**, **Mars Transit**, and **Surface Rover Hab**.
-- **Speed-of-Light Latency Tracking:** Realistic comm delays (ISS: 0.5s, Lunar: 1.3s, Mars: 12 min delay with autonomous triage protocol).
-- **14-Day Adherence Streak:** Rewards consistent check-in adherence habits, never physiological values.
-
-### 4. NASA 5 Hazards Lens (RIDGE)
-Filter systems instantly by the fundamental human spaceflight hazards:
-- **Radiation (R):** Highlights immune biomarkers and cosmic radiation dose.
-- **Isolation (I):** Highlights neuro-behavioral health and circadian sleep architecture.
-- **Distance (D):** Highlights autonomous triage systems and telemedicine ledger.
-- **Gravity (G):** Highlights SANS ocular shifts, cardiovascular baroreflex, and musculoskeletal systems.
-- **Environment (E):** Highlights cabin ambient $pCO_2$ and spaceflight thermoregulation.
-
-### 5. 30-Day Simulated Mission Playback (Judge Presentation Mode)
-- Scrubber slider and automated playback across a 30-day expedition.
-- **MET Day 19 Incident Drill:** Jump straight to Day 19 simulating an acute SANS optic disc thickening deviation [Simulated Scenario] (328 µm) triggering Contact Flight Surgeon status and dropping mission readiness to 74%.
-- Reset button restores nominal mid-mission Day 14 baseline.
-
-### 6. Interactive Psychomotor Vigilance Task (PVT)
-- Real 3-trial behavioral alertness test measuring reaction latency in milliseconds with `performance.now()`.
-- Random stimulus delays (1.8s–3.5s), attention lapse tracking (>500 ms), and false start penalties (<150 ms).
-
-### 7. Statistical Quality Control: EWMA & CUSUM Drift Detection
-- Real-time Exponentially Weighted Moving Average (EWMA, $\alpha = 0.3$) and Cumulative Sum (CUSUM, $k=0.5\sigma$, $h=3.5\sigma$) detect subtle progressive physiological drifts before acute threshold violations occur.
-- Readiness score displays transparent 95% Confidence Intervals (e.g. `87% (95% CI: 82%–92%)`).
-
-### 8. Strict Safety: Non-Pharmacologic Guidance Mandate
-- **Zero drug dosing anywhere:** No pharmaceutical names, dosages, or drug protocols.
-- Tiered decision protocols (Routine, Self-care, Contact Flight Surgeon, Emergency) provide operational, environmental, and physical countermeasures only.
+| 2. SANS Deep Dive Tab (Forecast Engine & Trend Chart) | 3. Night Cabin Dark Mode (Circadian Lighting) |
+|:---:|:---:|
+| ![SANS Deep Dive Tab](screenshots/sans_deep_dive_tab.png) | ![Night Cabin Dark Mode](screenshots/overview_night_cabin.png) |
 
 ---
 
-## 🏛️ System Architecture
+## 🛰️ Problem Statement & Operational Challenge
+
+**NASA Space Apps Challenge Statement:**  
+> *"A visual tool that helps astronauts assess their own health during space missions and provides guidance on treatments and health improvements."*
+
+### The Deep-Space Communication Boundary
+During long-duration interplanetary exploration (Artemis Lunar Gateway, Mars transit, and surface habitation), speed-of-light radio transmission latency scales drastically:
+- **Low Earth Orbit (ISS):** 0.5–2.0 s round-trip latency.
+- **Lunar Vicinity (Gateway/Artemis):** ~2.6 s round-trip latency.
+- **Mars Transit & Surface:** **Up to 24 minutes one-way (48 minutes round-trip)**.
+
+When microgravity physiological shifts occur—such as progressive cephalad fluid displacement, Spaceflight-Associated Neuro-ocular Syndrome (SANS), neurovestibular ataxia, or cardiovascular deconditioning—crews cannot wait nearly an hour for ground flight surgeons to review telemetry packets. 
+
+### The Solution: Autonomous Field Decision Support
+**Orbital Field Medical Journal (OFMJ)** is an offline-first, zero-dependency clinical decision support prototype engineered for autonomous astronaut health assessment. It synthesizes multi-system telemetry, detects subtle physiological drift using least-squares predictive forecasting, and escalates tiered non-pharmacologic countermeasures before acute decompensation occurs.
+
+---
+
+## 🏆 Standout Innovations & Core Capabilities
+
+### 1. 10-Second Judge Rule (First-Screen Clarity)
+On a standard desktop viewport (1440×900), the entire clinical triage story is visible **without scrolling**:
+1. **Mission Header & Compact Ops Bar:** Mission Day 19, MET 12:24:00 UTC, real-time speed-of-light comm status, and one-click Guided Demo.
+2. **Day 19 Incident Escalation Banner:** The complete 4-step clinical escalation sequence:
+   $$\text{Trigger (+3 µm breach)} \;\longrightarrow\; \text{Multi-system impact (Ocular/Cardio/Neuro)} \;\longrightarrow\; \text{Guidance escalation (Self-Care/Watch)} \;\longrightarrow\; \text{Scheduled check-in}$$
+3. **Crew Physiological Body Map:** High-contrast front-view line-art figure with 10 anatomical organ systems and colorblind-safe shape markers.
+4. **Mission Physiological Readiness Ring:** Calibrated SVG progress gauge displaying **82% Readiness (95% CI: 77%–87%)**.
+5. **Synchronized Countdown Timer:** Shared millisecond countdown (38:14) synchronizing the top KPI telemetry card and Next Due measurement card.
+
+### 2. Single Source of Truth Architecture (`src/data/missionState.js`)
+Every number, threshold, and label displayed in the application flows from a single immutable configuration and reactive state store. **There are zero hardcoded numbers in UI templates or strings.**
+
+```javascript
+// Canonical Day 19 Mission Parameters
+baselineThicknessUm: 302,              // Personal rolling baseline
+inflightNominalBand: [280, 325],        // In-flight nominal adaptation envelope (µm)
+inflightUpperLimitUm: 325,              // Clinical watch threshold (µm)
+currentThicknessUm: 328,                // Day 19 peripapillary measurement (µm)
+deltaFromBaseline: +26,                 // Computed: 328 - 302 (+26 µm)
+deltaOverLimit: +3,                     // Computed: 328 - 325 (+3 µm breach)
+readinessPct: 82,                       // Multi-system weighted score
+readinessCI: [77, 87],                  // 95% Confidence Interval (77%–87%)
+dailySeriesUm: [301, 302, 310, 315, 320, 324, 328] // D13 to D19 daily tracking
+```
+
+### 3. Predictive Decompensation Forecast Engine (`src/lib/forecast.js`)
+Instead of reactive alerts after injury occurs, OFMJ detects progressive microgravity remodeling early.
+- **Least-Squares Linear Regression:** Analyzes the 5-day post-adaptation window (D15–D19):
+  $$\text{Slope } m = \frac{\sum (t_i - \bar{t})(y_i - \bar{y})}{\sum (t_i - \bar{t})^2} = +4.5\text{ µm/day} \quad (R^2 = 0.997)$$
+- **Trajectory Forecast:** Extrapolates future peripapillary retinal thickening ($y(t) = 328 + 4.5(t - 19)$).
+- **Time-to-Breach Projection:** Reaches the Flight Surgeon escalation threshold ($335\text{ µm}$) in **$\approx 2$ days (Mission Day 21)**.
+- **Interactive SVG Visualizer:** Renders the 280–325 µm nominal envelope, the 325 µm upper limit dashed line, the 335 µm flight surgeon threshold, and a shaded 95% prediction interval band ($\pm 1.96 \cdot SE$).
+
+### 4. Weighted Multi-System Readiness Engine (`src/lib/readiness.js`)
+Terrestrial fit-for-duty scores rely on single isolated organs. OFMJ calculates composite physiological readiness across all 10 anatomical systems with clinically calibrated weights:
+$$R = \sum_{i=1}^{10} w_i S_i$$
+
+| Anatomical System | Weight ($w_i$) | Day 19 Status | System Subscore ($S_i$) | Weighted Contribution |
+|---|:---:|:---:|:---:|:---:|
+| **Ocular & SANS** | 0.20 | Watch | 64 | 12.8% |
+| **Cardiovascular** | 0.15 | Watch | 64 | 9.6% |
+| **Neurovestibular** | 0.15 | Watch | 64 | 9.6% |
+| **Spine & Axial** | 0.0714 | In Range | 100 | 7.14% |
+| **Pulmonary** | 0.0714 | In Range | 100 | 7.14% |
+| **Lower Limbs** | 0.0714 | In Range | 100 | 7.14% |
+| **Brain & Behavior** | 0.0714 | In Range | 100 | 7.14% |
+| **Sleep & Circadian** | 0.0714 | In Range | 100 | 7.14% |
+| **Immune & Radiation** | 0.0714 | In Range | 100 | 7.14% |
+| **Metabolic Core** | 0.0714 | In Range | 100 | 7.14% |
+| **Composite Score** | **1.00** | — | — | **82.0%** |
+
+- **Measurement Error Margin:** Standard error $SE = 2.45\% \implies \pm 1.96 \cdot SE = \pm 5\%$.
+- **Reported Metric:** `82% (95% CI: 77%–87%)`.
+- **Crisis Floor Cap:** Any life-threatening indicator (e.g., $pCO_2 > 5.0\text{ mmHg}$ or intracranial pressure emergency) immediately caps overall readiness to $\le 35\%$, eliminating dangerous false-normal assessments.
+
+### 5. Three-Reference Adaptation Model
+Terrestrial 1g sea-level medical norms are clinically inaccurate in spaceflight: microgravity induces instantaneous upward fluid shifts, spinal elongation (+3–7 cm), and cardiovascular autonomic resets. OFMJ evaluates telemetry against three simultaneous reference envelopes:
+1. **Earth 1g Range:** Terrestrial resting baseline.
+2. **In-Flight 0g Adaptation Envelope:** Expected non-pathological microgravity remodeling.
+3. **Astronaut Personal Baseline:** Rolling personal 14-day pre-flight and in-flight mean.
+
+### 6. Strict Non-Pharmacologic Guidance Mandate
+To ensure crew safety and preserve clinical ethics, **the prototype enforces a strict zero-drug-dosing architecture**:
+- **No pharmaceutical agents, dosages, or administration instructions.**
+- Triage recommendations are restricted strictly to validated physical and operational countermeasures:
+  - Lower Body Negative Pressure (LBNP, 25 mmHg for 2 hours) to draw fluid caudally.
+  - Verification of cabin ambient $pCO_2$ scrubbers ($< 2.5\text{ mmHg}$).
+  - Scheduled 2.5-hour ARED resistive exercise session.
+  - Visual field Amsler grid self-assessment and OCT optical re-scan scheduling.
+
+---
+
+## 🏛️ System Architecture & Data Flow
 
 ```mermaid
 flowchart TD
-  subgraph Intake ["1. Telemetry Intake & Inputs"]
-    Sensors["Vitals & Biometrics<br/>(BP, HR, SpO2, Temp)"]
-    PVT["Cognitive PVT Test<br/>(Millisecond Reaction Time)"]
-    Timeline["30-Day Mission Timeline<br/>(MET Simulation Data)"]
+  subgraph DataLayer ["1. Single Source of Truth (data/ & src/data/)"]
+    MS["MissionState.js<br/>• Canonical Day 19 & Day 14 Scenarios<br/>• Daily Series D13..D19<br/>• Synchronized Countdown Store"]
+    Ind["indicators.json<br/>10 Anatomical Systems<br/>Three-Reference Bounds"]
+    Sources["sources.json & docs/SOURCES.md<br/>5 Authentic NASA Citations"]
   end
 
-  subgraph Engine ["2. Clinical Status & Analytics Engine"]
-    Validator{"Telemetry Validation<br/>(Filter Outliers & Impossible Values)"}
-    ThreeRef["Three-Reference Model<br/>1. Earth 1g Range<br/>2. Expected In-Flight Envelope<br/>3. Personal Rolling Baseline"]
-    SPC["Statistical Process Control<br/>EWMA (α=0.3) & CUSUM Drift"]
-    Readiness["Readiness Assessment<br/>Weighted Score + Crisis Floor Cap"]
+  subgraph AnalyticsLayer ["2. Predictive & Readiness Engines (src/lib/)"]
+    FE["ForecastEngine.js<br/>Least-Squares Linear Regression<br/>Slope +4.5 µm/day • R²=0.997<br/>Projection to 335 µm Threshold"]
+    RE["ReadinessEngine.js<br/>10-System Calibrated Weights<br/>Composite: 82% (95% CI: 77%–87%)<br/>Crisis Safety Floor Caps"]
   end
 
-  subgraph Presentation ["3. Human-System Interface (Editorial-Clinical)"]
-    BodyMap["Interactive Body Map<br/>(10 Systems + 5 Hazards)"]
-    StatusBadges["Multi-Signal Badges<br/>(Icon + Geometry + Text Label)"]
-    GuidancePanel["Tiered Non-Pharmacologic Guidance<br/>(Zero Drug Dosing Mandate)"]
-    OfflineStore["Resilient Storage<br/>(LocalStorage + Memory Fallback)"]
+  subgraph PresentationLayer ["3. Editorial-Clinical User Interface"]
+    Banner["Incident Escalation Banner<br/>4-Step Clinical Triage Chain"]
+    BodyMap["Interactive Body Map<br/>10 Anatomical Anchors + Shape Markers"]
+    Gauge["SVG Readiness Ring<br/>Dynamic Dashoffset + Inner Metric"]
+    Chart["280px+ SVG Trend Chart<br/>Nominal Band + Thresholds + Uncertainty Band"]
+    Guidance["Tiered Decision Support Card<br/>Routine / Self-Care / Surgeon / Emergency"]
+    Journal["Local Clinical Journal<br/>LocalStorage + Memory Fallback"]
   end
 
-  Sensors --> Validator
-  PVT --> Validator
-  Timeline --> Validator
-  Validator --> ThreeRef
-  ThreeRef --> SPC
-  SPC --> Readiness
-  Readiness --> BodyMap
-  Readiness --> StatusBadges
-  ThreeRef --> GuidancePanel
-  GuidancePanel --> OfflineStore
+  MS --> FE
+  MS --> RE
+  MS --> Banner
+  MS --> Gauge
+  Ind --> RE
+  FE --> Chart
+  RE --> Gauge
+  RE --> BodyMap
+  RE --> Guidance
+  Sources --> Guidance
 ```
 
 ---
 
-## 🧪 Automated Verification Test Suite
+## 📚 Authentic NASA Literature & Data Sourcing
 
-The project includes an embedded, standalone test runner accessible at **[`tests.html`](https://rohini-s-286.github.io/orbital-field-medical-journal/tests.html)**:
-- **68 automated assertions across 11 test groups** running natively in the browser with zero external dependencies.
-- Tests status classification, readiness formula safety caps, impossible vital rejection, EWMA drift detection, and non-pharmacologic safety guarantees.
-- One-click export of structured JSON test reports (`test-results.json`) for judging evaluation.
+All clinical ranges, physiological mechanisms, and countermeasure guidelines are derived strictly from published NASA human spaceflight literature. For complete citation details, see [docs/SOURCES.md](docs/SOURCES.md).
 
-### What the Tests Prove
-The 68 automated verification assertions in `tests.html` provide definitive architectural proofs:
-1. **Mathematical Consistency:** Proves that all 14 clinical indicators correctly map values to the 4 status tiers (`in-range`, `attention`, `flight-surgeon`, `emergency`) based on their designated threshold basis (absolute vs. relative to baseline).
-2. **Safety Bounds & Triage Caps:** Proves that catastrophic sensor inputs (e.g. 190/120 mmHg or 150 bpm) strictly force readiness scores to $\le 35\%$, preventing hazardous "fit-for-duty" false negatives.
-3. **Clinical Safety Guarantee:** Proves through regex and string scans that zero numeric drug dosing, pharmaceutical names, or unverified treatment protocols exist in the codebase or data dictionaries.
-4. **Source Traceability:** Proves that 100% of indicators and guidance tiers resolve to authenticated sources in `data/sources.json`.
-5. **PWA & Offline Resilience:** Proves graceful degradation to in-memory caching when `localStorage` is blocked or quota-exceeded.
-
-> **Operational Distinction:** While these tests verify algorithmic correctness and safety boundaries, actual clinical envelopes for flight certification require formal review by NASA MMOP and flight surgeons.
+| # | NASA Source | Scope in Application | Clinical Relevance |
+|---|---|---|---|
+| **1** | **NASA HRP Evidence Report: "Risk of SANS"** ([hrp.nasa.gov](https://humanresearchroadmap.nasa.gov/evidence/reports/SANS.pdf)) | Ocular & SANS Deep Dive, peripapillary retinal thickness thresholds (280–325 µm), LBNP countermeasure protocols. | Documents cephalad venous fluid shift, optic disc edema, and posterior globe flattening in microgravity. |
+| **2** | **NASA Open Science Data Repository (OSDR)** ([osdr.nasa.gov](https://osdr.nasa.gov/)) | Physiological telemetry distributions, omics biomarkers, radiation dosimetry baselines. | Provides empirical spaceflight telemetry envelopes from ISS Expeditions. |
+| **3** | **NASA Human Research Roadmap (HRR)** ([humanresearchroadmap.nasa.gov](https://humanresearchroadmap.nasa.gov/)) | Spaceflight 5 Hazards lens (RIDGE: Radiation, Isolation, Distance, Gravity, Environment). | Framework for classifying physiological stressors during exploration missions. |
+| **4** | **Mader TH et al. (2011), Ophthalmology** ([hrp.nasa.gov](https://humanresearchroadmap.nasa.gov/)) | SANS clinical classification, visual acuity tracking, cotton wool spot / nerve fiber layer changes. | Landmark clinical publication establishing spaceflight optic disc edema criteria. |
+| **5** | **NASA Lifetime Surveillance of Astronaut Health (LSAH)** ([hrp.nasa.gov](https://www.nasa.gov/lsah)) | Multi-system longitudinal baselines, resting cardiovascular recovery curves, post-flight orthostatic recovery. | Defines normative long-duration astronaut adaptation trajectories. |
 
 ---
 
-## ♿ Accessibility & Space Ergonomics (WCAG 2.1 AA)
+## 🧪 Automated Verification Test Suite (123 Tests)
 
-- **Gloved Operation:** Minimum **48 × 48px** touch targets on all buttons, steppers, and dialog controls for pressurized spacesuit gloves.
-- **Contrast Ratios:**
-  - Body text on Warm Ivory (`#1F2A24` on `#FBF6EA`): **13.7:1** (AAA)
-  - Muted text (`#566860` on `#FFFDF7`): **6.2:1** (AA)
-  - Attention text token (`#7A4E00` on `#FFFDF7`): **6.8:1** (AA)
-  - Vermillion text token (`#A8281D` on `#FFFDF7`): **6.4:1** (AA)
-  - Night Cabin dark mode body text (`#F4EEDD` on `#0F1A15`): **14.2:1** (AAA)
-- **Modal Focus Management:** Modal dialogs employ focus trapping, Esc key dismissal, and `visibility: hidden` when inactive.
+The embedded test runner at [`tests.html`](https://rohini-s-286.github.io/orbital-field-medical-journal/tests.html) runs **123 automated browser assertions** across 14 specialized test groups with zero external test frameworks:
+
+| Group | Category | Assertions | Verification Proof |
+|:---:|---|:---:|---|
+| **1** | Indicator Registry & Schema | 14 | Validates all clinical indicators conform to schema and resolve to verified NASA sources. |
+| **2** | Three-Reference Status Engine | 14 | Verifies correct status classification across Earth 1g, In-Flight 0g, and personal baseline. |
+| **3** | Readiness Formula & Weights | 8 | Validates 10-system weighting mathematics, rounding, and confidence interval bounds. |
+| **4** | Safety Bounds & Crisis Floor Caps | 6 | Asserts catastrophic sensor inputs strictly force readiness scores $\le 35\%$. |
+| **5** | Dynamic Escalation & Tier Logic | 10 | Verifies dynamic transition between Routine, Self-Care, Flight Surgeon, and Emergency tiers. |
+| **6** | Telemetry Validation & Rejection | 8 | Asserts rejection of biologically impossible vitals (e.g., negative pulse, 300 mmHg BP). |
+| **7** | Statistical Quality Control (EWMA) | 6 | Tests EWMA ($\alpha=0.3$) and CUSUM drift detection sensitivity for subtle physiological shifts. |
+| **8** | Colorblind Accessibility & Redundancy | 8 | Confirms every status level includes unique geometric shape markers and text labels. |
+| **9** | Clinical Safety (Zero Drug Dosing) | 6 | Regex audit confirming zero pharmaceutical drug names, units, or dosing instructions. |
+| **10** | Offline PWA & Storage Fallback | 8 | Verifies graceful degradation to in-memory caching when `localStorage` is disabled. |
+| **11** | PVT Psychomotor Vigilance Timing | 6 | Validates millisecond timer resolution, false start rejection, and attention lapse tracking. |
+| **12** | SANS Clinical Deviation Scenario | 8 | Verifies Day 19 scenario parameters, 328 µm thickness, and Flight Surgeon escalation. |
+| **13** | Keyboard Navigation & WCAG AA | 6 | Validates ARIA attributes, tab semantics, and keyboard focus traps in modal dialogs. |
+| **14** | **Single Source of Truth & Forecasting** | 15 | **Proves 100% agreement between `MissionState`, `ForecastEngine`, `ReadinessEngine`, and DOM.** |
+
+---
+
+## ♿ Spaceflight Ergonomics & Accessibility
+
+- **Pressurized Spacesuit Glove Operation:** All interactive elements (buttons, sliders, tabs, nodes) enforce minimum **$48 \times 48\text{ px}$ hit targets** with generous padding.
+- **Colorblind-Safe Multi-Signal Redundancy:** Telemetry status is never communicated by color alone:
+  - **In Range:** Emerald `#0B7A56` + Circle marker (`●`) + `"In range"` + solid border.
+  - **Watch / Attention:** Ochre `#C98A1B` + Alert Triangle (`▲`) + `"Watch"` + dashed border.
+  - **Contact Flight Surgeon:** Vermillion `#E34234` + Diamond marker (`◆`) + `"Contact flight surgeon"` + 2px border.
+  - **Emergency:** Vermillion Fill + Octagon marker (`⬢`) + `"Emergency"` + high-contrast outline.
+- **Ultra-High Contrast Ratios:**
+  - Day Cabin Body Text on Warm Ivory: **13.7:1** (Exceeds WCAG AAA).
+  - Night Cabin Body Text on Deep Slate: **14.2:1** (Exceeds WCAG AAA).
+  - Minimum caption text size: **13px** (contrast $\ge 6.2:1$).
+- **Circadian Night Cabin Mode:** One-click toggle switches the interface from daytime warm ivory to deep melanopic-preserving red/amber slate, reducing circadian phase disruption during sleep shifts.
 
 ---
 
 ## 📦 Offline PWA & Service Worker
 
-Operates 100% offline via versioned cache-first Service Worker (`ofmj-v2`):
-- Precaches HTML, CSS, JavaScript, self-hosted WOFF2 fonts (`Fraunces`, `Inter`), icons, and data files (`indicators.json`, `systems.json`, `sources.json`).
-- Strict relative paths (`./`) ensure flawless operation on root domains or sub-paths (`/orbital-field-medical-journal/`).
+The application operates **100% offline without network access** via a versioned cache-first Service Worker (`ofmj-v16`):
+- Precaches all HTML, CSS, JavaScript modules, fonts (`Fraunces`, `Inter`), icons, and data dictionaries.
+- Strict relative pathing (`./`) ensures seamless execution under root domains (`https://example.com/`) or GitHub Pages project subpaths (`/orbital-field-medical-journal/`).
+- Web App Manifest configured for standalone fullscreen installation on iPad, Android tablets, and mission laptops.
 
 ---
 
 ## 💻 How to Run Locally
 
+Because OFMJ is built entirely with standard modern web technologies, **it requires zero build steps, zero transpilers, and zero `npm install` packages**.
+
+### Option A: Python Standard Library (Recommended)
 ```bash
-# Clone repository
+# Clone the repository
 git clone https://github.com/Rohini-S-286/orbital-field-medical-journal.git
 cd orbital-field-medical-journal
 
-# Option A: Python Standard Library (Zero dependencies)
+# Start local HTTP server
 python -m http.server 8080
+```
+Open **`http://localhost:8080/`** in any modern web browser.
 
-# Option B: Node.js
-npx serve .
+### Option B: Node.js
+```bash
+npx serve -l 8080 .
 ```
 
-Open **`http://localhost:8080/`** for the main journal or **`http://localhost:8080/tests.html`** for the automated test suite.
+---
+
+## 🚀 How to Deploy
+
+The application is a pure static web bundle and can be deployed to any host in seconds:
+
+### Deploy to Vercel
+```bash
+# Install Vercel CLI (optional) or deploy directly
+npx vercel deploy --prod
+```
+- **Framework Preset:** `Other`
+- **Root Directory:** `./`
+- **Build Command:** *(Leave empty)*
+- **Output Directory:** `./`
+
+### Deploy to Netlify
+A pre-configured [`netlify.toml`](netlify.toml) is included with security headers and caching rules:
+```bash
+npx netlify deploy --prod --dir .
+```
+
+### Deploy to GitHub Pages
+1. Push to your repository's `main` branch.
+2. Under **Settings > Pages**, set **Source** to `Deploy from a branch` and select `/ (root)`.
+3. The included `.nojekyll` file prevents GitHub Pages from ignoring folders starting with underscores.
+
+---
+
+## ⚖️ Limitations & Clinical Ethics
+
+1. **Simulation & Training Purpose:** Orbital Field Medical Journal is an interactive prototype developed for research, operational concept demonstration, and the NASA Space Apps Challenge 2026. It is **not a certified medical diagnostic device** and is not approved for actual clinical flight operations.
+2. **Zero Drug Dosing Policy:** To prevent improper medical intervention without real-time telemedicine oversight, the system strictly provides operational and physical countermeasures (e.g., LBNP, exercise, ventilation checks). No pharmaceutical dosing is provided.
+3. **Linear Extrapolation Caveats:** The single-subject linear forecast model ($m = +4.5\text{ µm/day}$) is an illustrative engineering demonstration. Biological tissue remodeling in microgravity is non-linear and exhibits individual-specific plateau dynamics. Actual deep-space operations require crew-specific baseline calibration, optical coherence tomography (OCT) imaging, and flight surgeon confirmation.
+4. **NASA Non-Affiliation:** This project is not affiliated with, funded by, or officially endorsed by NASA or any national space agency.
+
+---
+
+## 👥 Project Team
+
+- **Rohini S** — *Senior Full-Stack Engineer & UX Lead*  
+  Architecture, telemetry analytics engines, predictive forecasting, accessibility design, and clinical modeling.
 
 ---
 
